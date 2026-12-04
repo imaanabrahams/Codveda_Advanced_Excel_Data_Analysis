@@ -1,0 +1,58 @@
+﻿"House price model - coefficients, scenarios and simulation"
+
+Model fit
+Statistic,Value
+R-squared,0.67862416
+Adjusted R-squared,0.67670359
+Residual standard error,5.22939617
+F statistic,353.34467848
+F p-value,0.0
+Durbin-Watson,0.90123591
+
+Coefficients
+Term,Coefficient,Std error,t,p-value,CI low,CI high
+intercept,18.56711151,3.91320163,4.74473672,2.73e-06,10.8972363,26.23698671
+rm,4.51542094,0.42587154,10.60277692,0.0,3.68071272,5.35012916
+lstat,-0.57180569,0.04223022,-13.54020033,0.0,-0.65457693,-0.48903445
+ptratio,-0.93072256,0.11765372,-7.91069357,0.0,-1.16132385,-0.70012126
+
+Variance inflation factors
+Term,R-squared vs others,VIF
+rm,0.39519275,1.65341933
+lstat,0.40455809,1.67942494
+ptratio,0.16534613,1.19810144
+
+Saved scenarios
+Scenario,Predicted price ($000s)
+Base case (averages),22.53280632
+"Optimistic (7.0 rooms, low LSTAT)",30.13904828
+"Pessimistic (5.0 rooms, high LSTAT)",9.67209264
+Large home (7.5 rooms),28.02069367
+High poverty area (LSTAT 30),12.61372922
+High pupil-teacher ratio (22),19.2338915
+
+Rooms sensitivity (all else at averages)
+Rooms,Predicted price ($000s)
+4.0,12.21672036
+4.5,14.47443083
+5.0,16.73214131
+5.5,18.98985178
+6.0,21.24756225
+6.5,23.50527272
+7.0,25.76298319
+7.5,28.02069367
+8.0,30.27840414
+
+"Monte Carlo (5,000 runs)"
+Statistic,Value
+n,5000
+mean,22.50265857
+median,22.15377878
+sd,9.18606716
+p05,7.76121565
+p25,16.50267639
+p75,28.22818346
+p95,38.18883258
+prob_above_25,0.373
+prob_above_30,0.198
+prob_below_15,0.2026

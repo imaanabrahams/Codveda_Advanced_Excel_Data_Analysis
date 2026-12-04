@@ -1,0 +1,16 @@
+# Codveda Advanced Excel & Data Analysis - Python dependencies
+# Tested with Python 3.15 on Windows 11.
+#
+# pandas is intentionally NOT listed: an application-control policy on the
+# build machine blocks its compiled nattype DLL. The pipeline uses the
+# standard-library csv module plus numpy/scipy for the statistics.
+
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+xlsxwriter>=3.2
+openpyxl>=3.1
+pywin32>=306          # Excel COM automation for native PivotTables (Windows only)
+reportlab>=4.1
+python-docx>=1.1
+pillow>=10.2

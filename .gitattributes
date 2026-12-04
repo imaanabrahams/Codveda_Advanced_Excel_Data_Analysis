@@ -1,0 +1,8 @@
+# Keep binary artefacts byte-exact on Windows checkouts
+*.pdf binary
+*.xlsx binary
+*.docx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary

@@ -1,0 +1,192 @@
+﻿sentiment_raw,emotion_clean,polarity,records
+Positive,Positive,Positive,45
+Joy,Joy,Positive,44
+Excitement,Excitement,Positive,37
+Contentment,Contentment,Positive,19
+Gratitude,Gratitude,Positive,18
+Neutral,Neutral,Neutral,18
+Curiosity,Curiosity,Neutral,16
+Serenity,Serenity,Positive,15
+Happy,Happy,Positive,14
+Despair,Despair,Negative,11
+Nostalgia,Nostalgia,Neutral,11
+Awe,Awe,Positive,9
+Grief,Grief,Negative,9
+Hopeful,Hopeful,Positive,9
+Loneliness,Loneliness,Negative,9
+Sad,Sad,Negative,9
+Acceptance,Acceptance,Positive,8
+Confusion,Confusion,Negative,8
+Embarrassed,Embarrassed,Negative,8
+Determination,Determination,Positive,7
+Elation,Elation,Positive,7
+Enthusiasm,Enthusiasm,Positive,7
+Euphoria,Euphoria,Positive,7
+Pride,Pride,Positive,7
+Ambivalence,Ambivalence,Neutral,6
+Bad,Bad,Negative,6
+Frustration,Frustration,Negative,6
+Hate,Hate,Negative,6
+Indifference,Indifference,Neutral,6
+Inspiration,Inspiration,Positive,6
+Melancholy,Melancholy,Negative,6
+Numbness,Numbness,Negative,6
+Playful,Playful,Positive,6
+Regret,Regret,Negative,6
+Surprise,Surprise,Positive,6
+Betrayal,Betrayal,Negative,5
+Bitterness,Bitterness,Negative,5
+Disgust,Disgust,Negative,5
+Empowerment,Empowerment,Positive,5
+Frustrated,Frustrated,Negative,5
+Happiness,Happiness,Positive,5
+Hope,Hope,Positive,5
+Inspired,Inspired,Positive,5
+Admiration,Admiration,Positive,4
+Arousal,Arousal,Neutral,4
+Boredom,Boredom,Negative,4
+Calmness,Calmness,Positive,4
+Compassion,Compassion,Positive,4
+Compassionate,Compassionate,Positive,4
+Desolation,Desolation,Negative,4
+Enchantment,Enchantment,Positive,4
+Fulfillment,Fulfillment,Positive,4
+Grateful,Grateful,Positive,4
+Negative,Negative,Negative,4
+Overwhelmed,Overwhelmed,Negative,4
+Proud,Proud,Positive,4
+Reflection,Reflection,Neutral,4
+Reverence,Reverence,Positive,4
+Tenderness,Tenderness,Positive,4
+Thrill,Thrill,Positive,4
+Accomplishment,Accomplishment,Positive,3
+Adventure,Adventure,Positive,3
+Amusement,Amusement,Positive,3
+Anticipation,Anticipation,Positive,3
+Bitter,Bitter,Negative,3
+Confident,Confident,Positive,3
+Creativity,Creativity,Positive,3
+Devastated,Devastated,Negative,3
+Dismissive,Dismissive,Negative,3
+Empathetic,Empathetic,Positive,3
+Envious,Envious,Negative,3
+Fearful,Fearful,Negative,3
+Free-spirited,Free-Spirited,Positive,3
+Harmony,Harmony,Positive,3
+Heartbreak,Heartbreak,Negative,3
+Jealous,Jealous,Negative,3
+Jealousy,Jealousy,Negative,3
+Kind,Kind,Positive,3
+Love,Love,Positive,3
+Resentment,Resentment,Negative,3
+Satisfaction,Satisfaction,Positive,3
+Shame,Shame,Negative,3
+Wonder,Wonder,Positive,3
+Adoration,Adoration,Positive,2
+Affection,Affection,Positive,2
+Anger,Anger,Negative,2
+Anxiety,Anxiety,Negative,2
+Apprehensive,Apprehensive,Negative,2
+Captivation,Captivation,Positive,2
+Contemplation,Contemplation,Neutral,2
+Coziness,Coziness,Positive,2
+Disappointed,Disappointed,Negative,2
+Disappointment,Disappointment,Negative,2
+Emotion,Emotion,Neutral,2
+Enjoyment,Enjoyment,Positive,2
+Envy,Envy,Negative,2
+Exploration,Exploration,Neutral,2
+Fear,Fear,Negative,2
+Helplessness,Helplessness,Negative,2
+Intimidation,Intimidation,Negative,2
+Isolation,Isolation,Negative,2
+Loss,Loss,Negative,2
+Mischievous,Mischievous,Neutral,2
+Radiance,Radiance,Positive,2
+Rejuvenation,Rejuvenation,Positive,2
+Resilience,Resilience,Positive,2
+Sadness,Sadness,Negative,2
+Sorrow,Sorrow,Negative,2
+Tranquility,Tranquility,Neutral,2
+Whimsy,Whimsy,Positive,2
+Yearning,Yearning,Neutral,2
+Zest,Zest,Positive,2
+Adrenaline,Adrenaline,Positive,1
+Amazement,Amazement,Positive,1
+Appreciation,Appreciation,Positive,1
+ArtisticBurst,Artistic Burst,Positive,1
+Bittersweet,Bittersweet,Neutral,1
+Blessed,Blessed,Positive,1
+Breakthrough,Breakthrough,Positive,1
+Celebration,Celebration,Positive,1
+Celestial Wonder,Celestial Wonder,Positive,1
+Challenge,Challenge,Neutral,1
+Charm,Charm,Positive,1
+Colorful,Colorful,Positive,1
+Confidence,Confidence,Positive,1
+Connection,Connection,Positive,1
+Creative Inspiration,Creative Inspiration,Positive,1
+Culinary Adventure,Culinary Adventure,Positive,1
+CulinaryOdyssey,Culinary Odyssey,Positive,1
+Darkness,Darkness,Negative,1
+Dazzle,Dazzle,Positive,1
+Desperation,Desperation,Negative,1
+DreamChaser,Dream Chaser,Positive,1
+Ecstasy,Ecstasy,Positive,1
+Elegance,Elegance,Positive,1
+EmotionalStorm,Emotional Storm,Negative,1
+Energy,Energy,Positive,1
+Engagement,Engagement,Positive,1
+Envisioning History,Envisioning History,Positive,1
+Exhaustion,Exhaustion,Negative,1
+FestiveJoy,Festive Joy,Positive,1
+Freedom,Freedom,Positive,1
+Friendship,Friendship,Positive,1
+Grandeur,Grandeur,Positive,1
+Heartache,Heartache,Negative,1
+Heartwarming,Heartwarming,Positive,1
+Hypnotic,Hypnotic,Positive,1
+Iconic,Iconic,Positive,1
+Imagination,Imagination,Positive,1
+Immersion,Immersion,Positive,1
+InnerJourney,Inner Journey,Positive,1
+Intrigue,Intrigue,Positive,1
+Journey,Journey,Neutral,1
+Joy in Baking,Joy In Baking,Positive,1
+JoyfulReunion,Joyful Reunion,Positive,1
+Kindness,Kindness,Positive,1
+LostLove,Lost Love,Negative,1
+Marvel,Marvel,Positive,1
+Melodic,Melodic,Positive,1
+Mesmerizing,Mesmerizing,Positive,1
+Mindfulness,Mindfulness,Positive,1
+Miscalculation,Miscalculation,Negative,1
+Motivation,Motivation,Positive,1
+Nature's Beauty,Nature's Beauty,Positive,1
+Obstacle,Obstacle,Negative,1
+Ocean's Freedom,Ocean's Freedom,Positive,1
+Optimism,Optimism,Positive,1
+Overjoyed,Overjoyed,Positive,1
+Pensive,Pensive,Neutral,1
+PlayfulJoy,Playful Joy,Positive,1
+Positivity,Positivity,Positive,1
+Pressure,Pressure,Negative,1
+Relief,Relief,Positive,1
+Renewed Effort,Renewed Effort,Positive,1
+Romance,Romance,Positive,1
+Ruins,Ruins,Negative,1
+Runway Creativity,Runway Creativity,Positive,1
+Solace,Solace,Positive,1
+Solitude,Solitude,Neutral,1
+Spark,Spark,Positive,1
+Success,Success,Positive,1
+Suffering,Suffering,Negative,1
+Suspense,Suspense,Neutral,1
+Sympathy,Sympathy,Neutral,1
+Thrilling Journey,Thrilling Journey,Positive,1
+Touched,Touched,Positive,1
+Triumph,Triumph,Positive,1
+Vibrancy,Vibrancy,Positive,1
+Whispers of the Past,Whispers Of The Past,Neutral,1
+Winter Magic,Winter Magic,Positive,1
+Wonderment,Wonderment,Positive,1

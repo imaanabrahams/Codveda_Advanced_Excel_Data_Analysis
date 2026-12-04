@@ -1,0 +1,45 @@
+﻿Sentiment summary - static tables for Google Sheets pivot rebuild
+
+Polarity distribution
+Polarity,Posts,Share,Avg engagement,Avg likes
+Positive,434,0.6112676056338028,69.60368664,46.359447
+Neutral,85,0.11971830985915492,62.96470588,41.92941176
+Negative,191,0.26901408450704223,53.70157068,35.77486911
+
+Polarity by platform
+Platform,Positive,Neutral,Negative,Total
+Facebook,138,27,58,223
+Instagram,153,33,65,251
+Twitter,143,25,68,236
+
+Top 15 countries
+Country,Positive,Neutral,Negative,Total
+USA,124,17,43,184
+UK,83,18,39,140
+Canada,80,14,37,131
+Australia,38,10,22,70
+India,35,10,23,68
+Brazil,11,0,6,17
+France,9,1,6,16
+Japan,8,5,2,15
+Germany,7,2,5,14
+Italy,8,1,2,11
+South Africa,4,0,2,6
+Greece,1,4,0,5
+
+Polarity by year
+Year,Positive,Neutral,Negative,Total
+2010,3,0,0,3
+2011,4,0,0,4
+2012,4,0,0,4
+2013,4,0,0,4
+2014,4,0,0,4
+2015,12,3,4,19
+2016,20,5,12,37
+2017,20,7,15,42
+2018,29,7,18,54
+2019,38,8,24,70
+2020,41,6,17,64
+2021,33,2,23,58
+2022,31,12,17,60
+2023,191,35,61,287

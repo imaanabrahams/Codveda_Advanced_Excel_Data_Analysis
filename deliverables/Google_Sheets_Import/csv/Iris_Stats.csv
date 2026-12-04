@@ -1,0 +1,20 @@
+﻿Iris - species means and ANOVA
+
+Species means
+Species,n,Petal length,Petal width,Sepal length,Sepal width
+Setosa,48,1.4625,0.25,5.01041667,3.43125
+Versicolor,50,4.26,1.326,5.936,2.77
+Virginica,49,5.56122449,2.02857143,6.60408163,2.97959184
+
+One-way ANOVA - petal length
+Statistic,Value
+F,1132.38704656
+p-value,0.0
+Eta-squared,0.94021855
+Groups,"Setosa, Versicolor, Virginica"
+
+Pairwise t-tests
+Group A,Group B,t,p,Bonferroni p
+Setosa,Versicolor,-39.29231762,0.0,0.0
+Setosa,Virginica,-49.30839257,0.0,0.0
+Versicolor,Virginica,-12.59515509,0.0,0.0

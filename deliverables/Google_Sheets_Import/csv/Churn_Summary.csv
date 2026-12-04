@@ -1,0 +1,40 @@
+﻿Churn summary - static tables for Google Sheets pivot rebuild
+
+Churn by international plan
+International plan,Customers,Churned,Churn rate
+Yes,323,137,0.42414861
+No,3010,346,0.11495017
+
+Churn by customer service calls
+Service calls,Customers,Churned,Churn rate
+4+,267,138,0.51685393
+0-1,1878,214,0.11395101
+2-3,1188,131,0.11026936
+
+Churn by voice mail plan
+Voice mail plan,Customers,Churned,Churn rate
+No,2411,403,0.16715056
+Yes,922,80,0.0867679
+
+Churn by customer value
+High-value customer,Customers,Churned,Churn rate
+Yes,835,245,0.29341317
+No,2498,238,0.09527622
+
+Top 15 states by customers
+State,Customers,Churned,Churn rate
+WV,106,10,0.09433962
+MN,84,15,0.17857143
+NY,83,15,0.18072289
+AL,80,8,0.1
+OR,78,11,0.14102564
+OH,78,10,0.12820513
+WI,78,7,0.08974359
+WY,77,9,0.11688312
+VA,77,5,0.06493506
+CT,74,12,0.16216216
+MI,73,16,0.21917808
+ID,73,9,0.12328767
+VT,73,8,0.10958904
+TX,72,18,0.25
+UT,72,10,0.13888889
