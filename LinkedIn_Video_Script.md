@@ -108,7 +108,7 @@ Carlo summary.
 
 > "Everything is reproducible: the raw data, the Python cleaning and analysis scripts, the workbook,
 > a 15-page report and a Google Sheets import pack are in the GitHub repo. The workbook has a full
-> read-me, a colour legend and a refresh guide, so it can be reviewed without me. I'm Imaan Abraham,
+> read-me, a colour legend and a refresh guide, so it can be reviewed without me. I'm Imaan Abrahams,
 > and this is my Codveda advanced Excel and data analysis submission. Thanks for watching."
 
 **Action:** end on the GitHub repository or the workbook cover.

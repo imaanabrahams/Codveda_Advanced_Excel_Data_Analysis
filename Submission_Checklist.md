@@ -1,6 +1,6 @@
 # Submission checklist
 
-**Imaan Abraham** · Codveda Advanced Excel & Data Analysis Internship · 04 December 2026
+**Imaan Abrahams** · Codveda Advanced Excel & Data Analysis Internship · 04 December 2026
 
 Use this page as the final gate before submitting. Tick each item, then submit the GitHub link and
 the LinkedIn post through the Codveda form.
@@ -20,24 +20,19 @@ the LinkedIn post through the Codveda form.
 
 ---
 
-## 2. Deliverables
+## 2. Deliverables (Codveda requirements)
+
+Codveda requires: complete 2 tasks (we completed Level 2 Tasks 1-3 + Level 3 what-if bonus), keep a separate file for each level, record a project video, upload to LinkedIn, tag @Codveda, and submit via the form.
 
 | File | What it is | Check |
 | --- | --- | --- |
-| `deliverables/Codveda_Advanced_Excel_Data_Analysis.xlsx` | 21-sheet Excel workbook (main artefact) | ☐ opens, recalculates, pivots refresh |
-| `deliverables/Codveda_Advanced_Excel_Data_Analysis_Report.pdf` | 15-page written report | ☐ opens, images present |
-| `deliverables/Codveda_Advanced_Excel_Data_Analysis_Report.docx` | Editable Word report | ☐ opens, tables intact |
-| `deliverables/Google_Sheets_Import/Google_Sheets_Import.xlsx` | 11-tab Google Sheets import workbook | ☐ opens, 11 tabs |
-| `deliverables/Google_Sheets_Import/csv/` | One CSV per tab | ☐ 10 CSVs present |
-| `deliverables/Google_Sheets_Import/README.md` | Import and pivot instructions | ☐ readable |
-| `charts/` | 18 PNGs | ☐ 18 files |
-| `scripts/` | Pipeline 01–07 | ☐ runs end to end |
-| `data/raw/`, `data/cleaned/` | Source and cleaned data | ☐ all files present |
-| `report_assets/metrics.json` | Authoritative results | ☐ matches workbook key cells |
-| `README.md` | Project overview and quick start | ☐ links work |
-| `How_To_Recreate_This_Project.md` | Rebuild and troubleshooting guide | ☐ steps accurate |
-| `LinkedIn_Video_Script.md` | 3-minute and 60-second scripts | ☐ ready to record |
-| `requirements.txt` | Python dependencies | ☐ installs cleanly |
+| `deliverables/Submission_By_Level/Level_2_Advanced_Excel_Data_Analysis.xlsx` | **Level 2 submission file** (Tasks 1-3: cleaning, PivotTables/dashboard, statistics) | [ ] opens, recalculates, pivots refresh |
+| `deliverables/Submission_By_Level/Level_3_Bonus_WhatIf_Analysis.xlsx` | **Level 3 submission file** (bonus what-if; see `18_WhatIf_House`) | [ ] opens |
+| `deliverables/Codveda_Advanced_Excel_Data_Analysis_Report.pdf` | Written report (project explanation/results) | [ ] opens |
+| `deliverables/Google_Sheets_Import/Google_Sheets_Import.xlsx` | Google Sheets import version (clean data + summary tables) | [ ] imports into Google Sheets |
+| `deliverables/Google_Sheets_Import/csv/` | Per-tab CSVs for Google Sheets | [ ] present |
+| `LinkedIn_Video_Script.md` | Video script (what/why/tools/how/results) | [ ] used for recording |
+| `README.md` | Project overview + GitHub-ready explanation | [ ] clear |
 
 ---
 
@@ -175,4 +170,4 @@ git push -u origin main
 > nine native PivotTables, a statistical workbench and a live house-price what-if model.
 >
 > Thank you,
-> Imaan Abraham
+> Imaan Abrahams

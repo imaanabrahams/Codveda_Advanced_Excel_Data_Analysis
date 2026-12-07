@@ -1,6 +1,6 @@
 # Google Sheets import pack
 
-Prepared by **Imaan Abraham** - Codveda Advanced Excel & Data Analysis internship - 04 December 2026.
+Prepared by **Imaan Abrahams** - Codveda Advanced Excel & Data Analysis internship - 04 December 2026.
 
 This folder makes the Excel analysis usable in Google Sheets without losing the cleaned data.
 

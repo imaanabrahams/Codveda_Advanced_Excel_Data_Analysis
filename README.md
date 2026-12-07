@@ -1,6 +1,6 @@
 # Codveda Advanced Excel & Data Analysis Portfolio
 
-**Imaan Abraham** · Codveda Technology Data Analysis Internship · 04 December 2026
+**Imaan Abrahams** · Codveda Technology Data Analysis Internship · 04 December 2026
 
 A complete, reproducible data-analysis portfolio built from four supplied datasets: Iris, Boston
 house prices, social-media sentiment and customer churn. The centrepiece is a 21-sheet Excel
@@ -31,23 +31,24 @@ repository, so the numbers can be audited and rebuilt.
 ## What is in this repository
 
 ```
-├─ deliverables/
-│  ├─ Codveda_Advanced_Excel_Data_Analysis.xlsx      21-sheet Excel workbook (main artefact)
-│  ├─ Codveda_Advanced_Excel_Data_Analysis_Report.pdf 15-page written report
-│  ├─ Codveda_Advanced_Excel_Data_Analysis_Report.docx editable Word version
-│  └─ Google_Sheets_Import/                           clean xlsx + per-sheet CSVs + guide
-├─ charts/                                            18 PNGs for the workbook, report and LinkedIn
-├─ data/
-│  ├─ raw/                                            the four supplied datasets
-│  └─ cleaned/                                        cleaned CSVs and the sentiment label map
-├─ docs/                                              assignment brief and supporting notes
-├─ report_assets/metrics.json                         authoritative results used everywhere
-├─ scripts/                                           the full pipeline (01 → 07)
-├─ README.md
-├─ How_To_Recreate_This_Project.md
-├─ LinkedIn_Video_Script.md
-├─ Submission_Checklist.md
-└─ requirements.txt
+deliverables/
+  Codveda_Advanced_Excel_Data_Analysis.xlsx          21-sheet Excel workbook (main artefact)
+  Codveda_Advanced_Excel_Data_Analysis_Report.pdf    written report
+  Codveda_Advanced_Excel_Data_Analysis_Report.docx   editable Word report
+  Submission_By_Level/                               separate Level 2 / Level 3 submission copies
+  Google_Sheets_Import/                              Google Sheets import (xlsx + CSVs + README)
+charts/                                              PNG charts for workbook/report/LinkedIn
+data/
+  raw/                                               supplied datasets
+  cleaned/                                           cleaned CSVs and sentiment label map
+docs/                                                assignment brief
+report_assets/metrics.json                           authoritative results
+scripts/                                             rebuild pipeline (01-07)
+README.md
+How_To_Recreate_This_Project.md
+LinkedIn_Video_Script.md
+Submission_Checklist.md
+requirements.txt
 ```
 
 ## Workbook tour
@@ -118,4 +119,4 @@ All four datasets were supplied as part of the Codveda assignment: `iris.csv` (1
 
 ## Author
 
-**Imaan Abraham** — data analysis internship portfolio, Codveda Technology, December 2026.
+**Imaan Abrahams** — data analysis internship portfolio, Codveda Technology, December 2026.

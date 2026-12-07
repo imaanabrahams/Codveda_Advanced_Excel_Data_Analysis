@@ -54,22 +54,25 @@ def sheet_rows() -> list[tuple[str, list[list[object]], str]]:
     # --- Executive summary -------------------------------------------
     exec_rows: list[list[object]] = [
         ["Codveda Advanced Excel & Data Analysis - Google Sheets edition"],
-        ["Prepared by", "Imaan Abraham"],
+        ["Prepared by", "Imaan Abrahams"],
         ["Date", "04 December 2026"],
         ["Workbook", "Codveda_Advanced_Excel_Data_Analysis.xlsx"],
         [],
         ["Metric", "Value", "Notes"],
         ["Datasets", 4, "Iris, house prices, sentiment, churn"],
         ["Cleaned records", 4696, "710 + 3,333 + 506 + 147"],
-        ["Sentiment posts", S["rows_clean"], f"{pct(S['polarity_counts']['Positive'] / S['rows_clean'])} positive"],
+        ["Sentiment posts", S["rows_clean"], "Cleaned social-media posts"],
+        ["Positive sentiment share", S["polarity_counts"]["Positive"] / S["rows_clean"], "434 of 710 posts"],
+        ["Negative sentiment share", S["polarity_counts"]["Negative"] / S["rows_clean"], "191 of 710 posts"],
+        ["Neutral sentiment share", S["polarity_counts"]["Neutral"] / S["rows_clean"], "85 of 710 posts"],
         ["Churn rate", C["churn_rate"], "483 of 3,333 customers"],
         ["Churn 95% CI low", C["churn_ci"][0], ""],
         ["Churn 95% CI high", C["churn_ci"][1], ""],
         ["International plan churn", C["by_international_plan"]["Yes"]["churn_rate"], "vs 11.5% for no plan"],
         ["Service calls 4+ churn", C["by_service_call_band"]["4+"]["churn_rate"], "vs 11.4% for 0-1 calls"],
-        ["House model R-squared", H["regression"]["r2"], "RM, LSTAT, PTRATIO"],
+        ["House model R-squared", H["regression"]["r2"], "RM, LSTAT, PTRATIO (67.9%)"],
         ["Iris ANOVA F", I["anova_petal_length"]["f"], "petal length, p < 0.001"],
-        ["Iris eta-squared", I["anova_petal_length"]["eta_squared"], ""],
+        ["Iris eta-squared", I["anova_petal_length"]["eta_squared"], "94.0% of variance explained"],
         ["Monte Carlo mean price ($000s)", H["monte_carlo"]["mean"], "5,000 simulated homes"],
     ]
 
@@ -187,7 +190,7 @@ def sheet_rows() -> list[tuple[str, list[list[object]], str]]:
 README_LINES = [
     ("Codveda Advanced Excel & Data Analysis - Google Sheets import pack", ""),
     ("", ""),
-    ("Prepared by", "Imaan Abraham"),
+    ("Prepared by", "Imaan Abrahams"),
     ("Date", "04 December 2026"),
     ("", ""),
     ("WHAT IS IN THIS PACK", ""),
@@ -235,7 +238,7 @@ def build_workbook(sheets: list[tuple[str, list[list[object]], str]]) -> None:
     wb = xlsxwriter.Workbook(str(path))
     wb.set_properties({
         "title": "Codveda Advanced Excel & Data Analysis - Google Sheets import pack",
-        "author": "Imaan Abraham",
+        "author": "Imaan Abrahams",
         "subject": "Clean data and summary tables for Google Sheets",
     })
     title_fmt = wb.add_format({"bold": True, "font_size": 16, "font_color": WHITE,
@@ -336,14 +339,30 @@ def build_workbook(sheets: list[tuple[str, list[list[object]], str]]) -> None:
             for c, value in enumerate(row):
                 if isinstance(value, (int, float)):
                     h = headers[c] if c < len(headers) else ""
-                    label = str(row[0]).lower()
-                    is_exec_pct = name == "Executive_Summary" and (
-                        "rate" in label or "churn" in label or " ci " in f" {label} ")
-                    if is_exec_pct:
-                        ws.write_number(r, c, value, pct_fmt)
-                    elif "p-value" in h or h in {"p", "bonferroni p"}:
-                        ws.write_number(r, c, value, pval_fmt)
-                    elif "rate" in h or "share" in h or h.startswith("prob"):
+                    label = str(row[0]).strip().lower()
+                    is_pct = (
+                        "rate" in label
+                        or "share" in label
+                        or "churn" in label
+                        or "r-squared" in label
+                        or "eta-squared" in label
+                        or label.startswith("prob_")
+                        or label.startswith("p(price")
+                        or " ci " in f" {label} "
+                        or "rate" in h
+                        or "share" in h
+                        or h.startswith("prob")
+                    )
+                    is_pvalue = ("p-value" in h or h in {"p", "bonferroni p"} or label in {"p-value", "f p-value"})
+                    # keep F/count-like values as numbers, not percents
+                    if label in {"f", "f statistic", "durbin-watson"} or h in {"f", "t", "coefficient", "std error", "ci low", "ci high", "avg engagement", "avg likes"}:
+                        is_pct = False
+                    if is_pvalue:
+                        if 0 < abs(value) < 0.0001:
+                            ws.write(r, c, "< 0.0001", text_fmt)
+                        else:
+                            ws.write_number(r, c, value, pval_fmt)
+                    elif is_pct:
                         ws.write_number(r, c, value, pct_fmt)
                     elif isinstance(value, int):
                         ws.write_number(r, c, value, int_fmt)
@@ -374,7 +393,7 @@ def write_readme() -> None:
     lines = [
         "# Google Sheets import pack",
         "",
-        "Prepared by **Imaan Abraham** - Codveda Advanced Excel & Data Analysis internship - 04 December 2026.",
+        "Prepared by **Imaan Abrahams** - Codveda Advanced Excel & Data Analysis internship - 04 December 2026.",
         "",
         "This folder makes the Excel analysis usable in Google Sheets without losing the cleaned data.",
         "",

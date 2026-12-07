@@ -1,18 +1,21 @@
 ﻿Codveda Advanced Excel & Data Analysis - Google Sheets edition
-Prepared by,Imaan Abraham
+Prepared by,Imaan Abrahams
 Date,04 December 2026
 Workbook,Codveda_Advanced_Excel_Data_Analysis.xlsx
 
 Metric,Value,Notes
 Datasets,4,"Iris, house prices, sentiment, churn"
 Cleaned records,4696,"710 + 3,333 + 506 + 147"
-Sentiment posts,710,61.1% positive
+Sentiment posts,710,Cleaned social-media posts
+Positive sentiment share,0.6112676056338028,434 of 710 posts
+Negative sentiment share,0.26901408450704223,191 of 710 posts
+Neutral sentiment share,0.11971830985915492,85 of 710 posts
 Churn rate,0.14491449,"483 of 3,333 customers"
 Churn 95% CI low,0.13337252,
 Churn 95% CI high,0.15727403,
 International plan churn,0.42414861,vs 11.5% for no plan
 Service calls 4+ churn,0.51685393,vs 11.4% for 0-1 calls
-House model R-squared,0.67862416,"RM, LSTAT, PTRATIO"
+House model R-squared,0.67862416,"RM, LSTAT, PTRATIO (67.9%)"
 Iris ANOVA F,1132.38704656,"petal length, p < 0.001"
-Iris eta-squared,0.94021855,
+Iris eta-squared,0.94021855,94.0% of variance explained
 Monte Carlo mean price ($000s),22.50265857,"5,000 simulated homes"

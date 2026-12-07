@@ -17,7 +17,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import (
-    BaseDocTemplate, Frame, Image, KeepTogether, PageBreak, PageTemplate,
+    BaseDocTemplate, Frame, Image, KeepTogether, NextPageTemplate, PageBreak, PageTemplate,
     Paragraph, Spacer, Table, TableStyle,
 )
 
@@ -182,7 +182,7 @@ def footer(canvas, doc):
     canvas.line(20 * mm, 15 * mm, 190 * mm, 15 * mm)
     canvas.setFont("Helvetica", 7.6)
     canvas.setFillColor(MID)
-    canvas.drawString(20 * mm, 10 * mm, "Imaan Abraham  |  Codveda Advanced Excel & Data Analysis")
+    canvas.drawString(20 * mm, 10 * mm, "Imaan Abrahams  |  Codveda Advanced Excel & Data Analysis")
     canvas.drawRightString(190 * mm, 10 * mm, f"Page {doc.page}")
     canvas.restoreState()
 
@@ -208,18 +208,20 @@ def build_pdf() -> None:
         leftMargin=20 * mm, rightMargin=20 * mm,
         topMargin=20 * mm, bottomMargin=20 * mm,
         title="Codveda Advanced Excel & Data Analysis Report",
-        author="Imaan Abraham", subject="Internship portfolio report",
+        author="Imaan Abrahams", subject="Internship portfolio report",
     )
+    # Reserve space for the cover banner only on the cover page; body pages use the full frame.
     frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="main")
+    cover_frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height - 38 * mm, id="cover_main")
     doc.addPageTemplates([
-        PageTemplate(id="cover", frames=frame, onPage=cover_bg),
+        PageTemplate(id="cover", frames=cover_frame, onPage=cover_bg),
         PageTemplate(id="body", frames=frame, onPage=footer),
     ])
 
     story: list = []
     # --- Cover ---------------------------------------------------------
     story += [
-        Spacer(1, 34 * mm),
+        NextPageTemplate("body"),
         p("Advanced Excel &amp; Data Analysis", "CoverTitle"),
         p("Four real datasets, cleaned and analysed end to end in Excel", "CoverSub"),
         Spacer(1, 6 * mm),
@@ -229,7 +231,7 @@ def build_pdf() -> None:
         kpi_row([("Records analysed", "4,696"), ("Datasets", "4"),
                  ("PivotTables", "9"), ("Workbook sheets", "21")]),
         Spacer(1, 26 * mm),
-        p("<b>Prepared by</b>  Imaan Abraham", "Bodyx"),
+        p("<b>Prepared by</b>  Imaan Abrahams", "Bodyx"),
         p("<b>Programme</b>  Codveda Technology - Advanced Excel &amp; Data Analysis Internship", "Bodyx"),
         p("<b>Date</b>  04 December 2026", "Bodyx"),
         p("<b>Workbook</b>  Codveda_Advanced_Excel_Data_Analysis.xlsx", "Bodyx"),
@@ -696,7 +698,7 @@ def build_pdf() -> None:
           "refreshes from source. The Google Sheets import pack provides a lightweight path for "
           "stakeholders who do not use Excel."),
         Spacer(1, 10 * mm),
-        p("Prepared by Imaan Abraham  |  Codveda Technology  |  04 December 2026", "Smallx"),
+        p("Prepared by Imaan Abrahams  |  Codveda Technology  |  04 December 2026", "Smallx"),
     ]
     story.append(PageBreak())
 
@@ -801,7 +803,7 @@ def build_docx() -> None:
     title.add_run("Advanced Excel & Data Analysis")
     doc.add_paragraph("Four real datasets, cleaned and analysed end to end in Excel")
     doc.add_paragraph("Codveda Technology - Advanced Excel & Data Analysis Internship")
-    doc.add_paragraph("Prepared by Imaan Abraham  |  04 December 2026")
+    doc.add_paragraph("Prepared by Imaan Abrahams  |  04 December 2026")
     doc.add_paragraph()
     add_table([
         ["Records analysed", "Datasets", "PivotTables", "Workbook sheets"],
@@ -951,6 +953,7 @@ def build_docx() -> None:
              "about $572; each extra pupil per teacher removes about $931. VIFs are low (RM 1.65, "
              "LSTAT 1.68, PTRATIO 1.20), so multicollinearity is not a concern.")
     add_image("house_actual_vs_predicted.png", 5.6)
+    add_image("house_residuals.png", 5.6)
     add_para(f"A 5,000-run Monte Carlo simulation gives a mean price of {money(MC['mean'])} and a "
              f"5th-95th percentile range of {money(MC['p05'])} to {money(MC['p95'])}. The "
              f"probability of a price above $25k is {pct(MC['prob_above_25'])}; below $15k, "
@@ -1015,7 +1018,7 @@ def build_docx() -> None:
         run.font.size = Pt(9)
 
     doc.core_properties.title = "Codveda Advanced Excel & Data Analysis Report"
-    doc.core_properties.author = "Imaan Abraham"
+    doc.core_properties.author = "Imaan Abrahams"
     doc.save(str(DOCX_PATH))
     print("Saved", DOCX_PATH)
 
