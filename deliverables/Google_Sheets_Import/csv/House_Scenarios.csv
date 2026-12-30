@@ -1,0 +1,7 @@
+﻿scenario,predicted_price_k
+Base case (averages),22.53280632
+"Optimistic (7.0 rooms, low LSTAT)",30.13904828
+"Pessimistic (5.0 rooms, high LSTAT)",9.67209264
+Large home (7.5 rooms),28.02069367
+High poverty area (LSTAT 30),12.61372922
+High pupil-teacher ratio (22),19.2338915

@@ -107,9 +107,11 @@ Excel error values (`#REF!`, `#NAME?`, `#DIV/0!`, etc.) and checks a set of key 
 **06 — report.** Builds a 15-page PDF with ReportLab and a matching Word document with
 python-docx, using the metrics, tables and charts.
 
-**07 — Google Sheets.** Writes a clean import workbook (11 tabs), one CSV per tab and a README with
+**07 — Google Sheets.** Writes a clean import workbook (11 tabs), 25 clean rectangular per-table CSVs and a README with
 import and pivot-rebuild instructions.
 
+
+**10 ? CSV polish.** Standardises every CSV in `data/raw/`, `data/cleaned/` and `deliverables/Google_Sheets_Import/csv/` (snake_case headers, UTF-8 BOM, CRLF, no unnamed index columns or blank rows, one table per file).
 ---
 
 ## 4. Design decisions worth knowing

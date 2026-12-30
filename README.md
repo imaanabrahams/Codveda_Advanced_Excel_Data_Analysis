@@ -120,6 +120,7 @@ python scripts/05_verify_workbook.py
 python scripts/06_build_report.py
 python scripts/07_export_google_sheets.py
 python scripts/09_polish_excel.py       # clear headings + sized columns, preserves PivotTables
+python scripts/10_polish_csv.py         # clean, rectangular, snake_case CSVs everywhere
 ```
 
 `scripts/09_polish_excel.py` patches only worksheet `<cols>` and header-row styles/heights across
@@ -141,7 +142,8 @@ checks that every relative link in the rendered page, `README.md`, `How_To_Recre
 `Submission_Checklist.md` and `projects/**/README.md` resolves; it also checks all 18 chart PNGs,
 deliverables, bundled React assets, metrics in `report_assets/metrics.json`, and that all four Excel
 files have explicit widths on every used column, bold styled headers with >=30pt header rows, and
-all 9 native PivotTables intact. It requires Node.js plus Python `openpyxl`.
+all 9 native PivotTables intact, and that all 35 CSVs have snake_case headers, UTF-8 BOM,
+CRLF endings, rectangular rows and no blank lines. It requires Node.js plus Python `openpyxl`.
 
 ## Google Sheets
 
@@ -150,7 +152,7 @@ data, label map and static summary tables plus a guide for recreating the pivots
 
 - Upload `deliverables/Google_Sheets_Import/Google_Sheets_Import.xlsx` to Drive and open it with
   Google Sheets, or import it into the shared sheet.
-- Use `deliverables/Google_Sheets_Import/csv/` to add one table per tab.
+- Use the 25 clean rectangular per-table CSVs in `deliverables/Google_Sheets_Import/csv/` to add one table at a time.
 - Follow `deliverables/Google_Sheets_Import/README.md` for the pivot and chart steps.
 
 Target shared sheet:

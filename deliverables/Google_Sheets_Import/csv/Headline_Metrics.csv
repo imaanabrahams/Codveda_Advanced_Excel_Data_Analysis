@@ -1,9 +1,4 @@
-﻿Codveda Advanced Excel & Data Analysis - Google Sheets edition
-Prepared by,Imaan Abrahams
-Date,04 December 2026
-Workbook,Codveda_Advanced_Excel_Data_Analysis.xlsx
-
-Metric,Value,Notes
+﻿metric,value,notes
 Datasets,4,"Iris, house prices, sentiment, churn"
 Cleaned records,4696,"710 + 3,333 + 506 + 147"
 Sentiment posts,710,Cleaned social-media posts

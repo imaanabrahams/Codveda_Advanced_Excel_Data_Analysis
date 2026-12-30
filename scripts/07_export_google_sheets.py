@@ -386,6 +386,11 @@ def write_csvs(sheets: list[tuple[str, list[list[object]], str]]) -> None:
             for row in rows:
                 writer.writerow(row)
         print("Saved", path)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("polish_csv", Path(__file__).with_name("10_polish_csv.py"))
+    polish = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(polish)
+    polish.polish_google_sheets_csv(CSV_DIR)
 
 
 def write_readme() -> None:
@@ -401,7 +406,7 @@ def write_readme() -> None:
         "",
         "- `Google_Sheets_Import.xlsx` - 11 tabs: README, Executive_Summary, the four cleaned datasets, the",
         "  sentiment label map and four summary tabs.",
-        "- `csv/` - one CSV per tab, for importing a single table at a time.",
+        "- `csv/` - one clean, rectangular CSV per table (snake_case headers, UTF-8 BOM, CRLF), ready for a single-table import.",
         "",
         "## Import the whole workbook",
         "",
@@ -415,7 +420,7 @@ def write_readme() -> None:
         "https://docs.google.com/spreadsheets/d/13E5sOcX2nLVwAl5bTQG-5wqK5AjLvtFkSmUtcjt5T_s/edit",
         "",
         "Then choose **File > Import > Upload**, select the xlsx and pick **Insert new sheets**.",
-        "Use the files in `csv/` if you prefer one tab per table.",
+        "Use the clean per-table files in `csv/` if you prefer to import one table at a time.",
         "",
         "## Rebuild the pivot analysis in Google Sheets",
         "",
@@ -454,6 +459,18 @@ def write_readme() -> None:
         "| Sentiment_Summary | Polarity, platform, country and year tables |",
         "| House_Model | Regression, scenarios, sensitivity and Monte Carlo |",
         "| Iris_Stats | Species means, ANOVA and pairwise tests |",
+        "",
+        "## CSV table files",
+        "",
+        "Every summary tab is also exported as separate clean per-table CSVs in `csv/` so each file has",
+        "one header row, consistent columns, no blank rows and snake_case names:",
+        "",
+        "- `Executive_Metadata.csv`, `Headline_Metrics.csv`",
+        "- `Churn_By_International_Plan.csv`, `Churn_By_Service_Calls.csv`, `Churn_By_Voice_Mail.csv`, `Churn_By_Customer_Value.csv`, `Churn_Top_States.csv`",
+        "- `Sentiment_Polarity_Distribution.csv`, `Sentiment_By_Platform.csv`, `Sentiment_Top_Countries.csv`, `Sentiment_By_Year.csv`",
+        "- `House_Model_Fit.csv`, `House_Coefficients.csv`, `House_VIF.csv`, `House_Scenarios.csv`, `House_Rooms_Sensitivity.csv`, `House_Monte_Carlo.csv`",
+        "- `Iris_Species_Means.csv`, `Iris_ANOVA.csv`, `Iris_Pairwise_T_Tests.csv`",
+        "- `Churn_Data.csv`, `Sentiment_Data.csv`, `House_Data.csv`, `Iris_Data.csv`, `Sentiment_Label_Map.csv`",
     ]
     path.write_text("\n".join(lines), encoding="utf-8")
     print("Saved", path)

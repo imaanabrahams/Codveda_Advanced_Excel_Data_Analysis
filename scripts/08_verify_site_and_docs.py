@@ -153,6 +153,37 @@ def verify_excel_readability(failures):
     return checks
 
 
+def verify_csv_cleanliness(failures):
+    csv_files = sorted(ROOT.rglob("*.csv"))
+    check(len(csv_files) == 35, f"Expected 35 clean CSV files, found {len(csv_files)}", failures)
+    checks = 1
+    gs_csv = sorted((ROOT / "deliverables" / "Google_Sheets_Import" / "csv").glob("*.csv"))
+    check(len(gs_csv) == 25, f"Expected 25 Google Sheets CSV tables, found {len(gs_csv)}", failures)
+    checks += 1
+    for path in csv_files:
+        raw = path.read_bytes()
+        check(raw.startswith(b"\xef\xbb\xbf"), f"{path.name}: missing UTF-8 BOM", failures)
+        check(raw.count(b"\r\n") == raw.count(b"\n") and b"\r\n" in raw,
+              f"{path.name}: line endings must be CRLF", failures)
+        rows = list(csv.reader(raw.decode("utf-8-sig").splitlines()))
+        check(bool(rows) and bool(rows[0]), f"{path.name}: missing header row", failures)
+        checks += 2
+        if not rows:
+            continue
+        header = rows[0]
+        check(all(re.fullmatch(r"[a-z0-9_]+", h) for h in header),
+              f"{path.name}: headers must be snake_case: {header}", failures)
+        check(len(set(header)) == len(header), f"{path.name}: duplicate headers", failures)
+        check(len(rows) > 1, f"{path.name}: no data rows", failures)
+        checks += 3
+        widths = {len(r) for r in rows}
+        check(widths == {len(header)}, f"{path.name}: ragged rows {sorted(widths)} vs header {len(header)}", failures)
+        check(all(any(c.strip() for c in r) for r in rows[1:]),
+              f"{path.name}: blank row present", failures)
+        checks += 2
+    return checks
+
+
 def main():
     failures = []
     checks = 0
@@ -161,7 +192,7 @@ def main():
         "index.html", "package.json", "vite.config.js",
         "web/index.html", "web/src/main.jsx", "web/src/App.jsx",
         "web/src/data.jsx", "web/src/styles.css",
-        "scripts/publish_build.mjs", "scripts/render_react.mjs",
+        "scripts/publish_build.mjs", "scripts/render_react.mjs", "scripts/10_polish_csv.py",
         "README.md", "How_To_Recreate_This_Project.md", "Submission_Checklist.md",
         "requirements.txt", "projects/README.md", "projects/DATASETS.md",
         "deliverables/Codveda_Advanced_Excel_Data_Analysis.xlsx",
@@ -263,7 +294,7 @@ def main():
 
     row_expectations = [
         ("data/raw/iris.csv", 150, True), ("data/cleaned/iris_cleaned.csv", 147, True),
-        ("data/raw/house.csv", 506, False), ("data/cleaned/house_cleaned.csv", 506, True),
+        ("data/raw/house.csv", 506, True), ("data/cleaned/house_cleaned.csv", 506, True),
         ("data/raw/sentiment.csv", 732, True), ("data/cleaned/sentiment_cleaned.csv", 710, True),
         ("data/cleaned/sentiment_label_map.csv", 191, True),
         ("data/raw/churn-bigml-80.csv", 2666, True), ("data/raw/churn-bigml-20.csv", 667, True),
@@ -286,6 +317,7 @@ def main():
     })
     checks += verify_http(http_targets, failures)
     checks += verify_excel_readability(failures)
+    checks += verify_csv_cleanliness(failures)
 
     print(f"\nChecks run: {checks}")
     if failures:

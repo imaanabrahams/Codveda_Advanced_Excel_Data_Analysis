@@ -310,21 +310,20 @@ def canonical_emotion(label):
 
 def clean_sentiment():
     raw = read_csv(RAW / "sentiment.csv")
-    # The file has two unnamed index columns at the front.
     field_map = {
-        "Text": "text",
-        "Sentiment": "sentiment_raw",
-        "Timestamp": "timestamp",
-        "User": "user",
-        "Platform": "platform",
-        "Hashtags": "hashtags",
-        "Retweets": "retweets",
-        "Likes": "likes",
-        "Country": "country_raw",
-        "Year": "year",
-        "Month": "month",
-        "Day": "day",
-        "Hour": "hour",
+        "text": "text",
+        "sentiment": "sentiment_raw",
+        "timestamp": "timestamp",
+        "user": "user",
+        "platform": "platform",
+        "hashtags": "hashtags",
+        "retweets": "retweets",
+        "likes": "likes",
+        "country": "country_raw",
+        "year": "year",
+        "month": "month",
+        "day": "day",
+        "hour": "hour",
     }
 
     cleaned = []
@@ -333,20 +332,20 @@ def clean_sentiment():
     country_fixes = Counter()
 
     for row in raw:
-        text = clean_text(row.get("Text", ""))
-        raw_sent = clean_text(row.get("Sentiment", ""))
+        text = clean_text(row.get("text", ""))
+        raw_sent = clean_text(row.get("sentiment", ""))
         emotion = canonical_emotion(raw_sent)
         polarity = polarity_for(raw_sent)
         label_counts[(raw_sent, emotion, polarity)] += 1
 
-        platform_raw = clean_text(row.get("Platform", ""))
+        platform_raw = clean_text(row.get("platform", ""))
         platform = platform_raw.title()
         if platform.lower() == "twitter":
             platform = "Twitter"
         if platform != platform_raw:
             platform_fixes[f"{platform_raw!r} -> {platform}"] += 1
 
-        country_raw = clean_text(row.get("Country", ""))
+        country_raw = clean_text(row.get("country", ""))
         country = country_raw.title()
         country = {
             "Usa": "USA", "U.s.a.": "USA", "United States": "USA",
@@ -355,14 +354,14 @@ def clean_sentiment():
         if country != country_raw:
             country_fixes[f"{country_raw!r} -> {country}"] += 1
 
-        timestamp = clean_text(row.get("Timestamp", ""))
-        hashtags = clean_text(row.get("Hashtags", ""))
-        retweets = to_int(row.get("Retweets", 0))
-        likes = to_int(row.get("Likes", 0))
-        year = to_int(row.get("Year", 0))
-        month = to_int(row.get("Month", 0))
-        day = to_int(row.get("Day", 0))
-        hour = to_int(row.get("Hour", 0))
+        timestamp = clean_text(row.get("timestamp", ""))
+        hashtags = clean_text(row.get("hashtags", ""))
+        retweets = to_int(row.get("retweets", 0))
+        likes = to_int(row.get("likes", 0))
+        year = to_int(row.get("year", 0))
+        month = to_int(row.get("month", 0))
+        day = to_int(row.get("day", 0))
+        hour = to_int(row.get("hour", 0))
 
         cleaned.append(
             {
@@ -377,7 +376,7 @@ def clean_sentiment():
                 "month": month,
                 "day": day,
                 "hour": hour,
-                "user": clean_text(row.get("User", "")),
+                "user": clean_text(row.get("user", "")),
                 "platform": platform,
                 "country": country,
                 "hashtags": hashtags,
@@ -485,26 +484,26 @@ def clean_churn():
         raw = read_csv(RAW / filename)
         for r in raw:
             row = {
-                "state": clean_text(r["State"]).upper(),
-                "account_length": to_int(r["Account length"]),
-                "area_code": str(to_int(r["Area code"])),
-                "international_plan": clean_text(r["International plan"]).title(),
-                "voice_mail_plan": clean_text(r["Voice mail plan"]).title(),
-                "number_vmail_messages": to_int(r["Number vmail messages"]),
-                "total_day_minutes": to_float(r["Total day minutes"]),
-                "total_day_calls": to_int(r["Total day calls"]),
-                "total_day_charge": to_float(r["Total day charge"]),
-                "total_eve_minutes": to_float(r["Total eve minutes"]),
-                "total_eve_calls": to_int(r["Total eve calls"]),
-                "total_eve_charge": to_float(r["Total eve charge"]),
-                "total_night_minutes": to_float(r["Total night minutes"]),
-                "total_night_calls": to_int(r["Total night calls"]),
-                "total_night_charge": to_float(r["Total night charge"]),
-                "total_intl_minutes": to_float(r["Total intl minutes"]),
-                "total_intl_calls": to_int(r["Total intl calls"]),
-                "total_intl_charge": to_float(r["Total intl charge"]),
-                "customer_service_calls": to_int(r["Customer service calls"]),
-                "churn": 1 if clean_text(r["Churn"]).lower() == "true" else 0,
+                "state": clean_text(r["state"]).upper(),
+                "account_length": to_int(r["account_length"]),
+                "area_code": str(to_int(r["area_code"])),
+                "international_plan": clean_text(r["international_plan"]).title(),
+                "voice_mail_plan": clean_text(r["voice_mail_plan"]).title(),
+                "number_vmail_messages": to_int(r["number_vmail_messages"]),
+                "total_day_minutes": to_float(r["total_day_minutes"]),
+                "total_day_calls": to_int(r["total_day_calls"]),
+                "total_day_charge": to_float(r["total_day_charge"]),
+                "total_eve_minutes": to_float(r["total_eve_minutes"]),
+                "total_eve_calls": to_int(r["total_eve_calls"]),
+                "total_eve_charge": to_float(r["total_eve_charge"]),
+                "total_night_minutes": to_float(r["total_night_minutes"]),
+                "total_night_calls": to_int(r["total_night_calls"]),
+                "total_night_charge": to_float(r["total_night_charge"]),
+                "total_intl_minutes": to_float(r["total_intl_minutes"]),
+                "total_intl_calls": to_int(r["total_intl_calls"]),
+                "total_intl_charge": to_float(r["total_intl_charge"]),
+                "customer_service_calls": to_int(r["customer_service_calls"]),
+                "churn": 1 if clean_text(r["churn"]).lower() == "true" else 0,
                 "data_split": split,
             }
             rows.append(row)
@@ -637,15 +636,9 @@ HOUSE_COLUMNS = [
 
 def clean_house():
     rows = []
-    with open(RAW / "house.csv", "r", encoding="utf-8-sig") as f:
-        for line in f:
-            if not line.strip():
-                continue
-            parts = line.split()
-            if len(parts) != 14:
-                continue
-            row = {col: float(val) for col, val in zip(HOUSE_COLUMNS, parts)}
-            rows.append(row)
+    for r in read_csv(RAW / "house.csv"):
+        row = {col: float(r[col]) for col in HOUSE_COLUMNS}
+        rows.append(row)
 
     # Derived fields
     for r in rows:

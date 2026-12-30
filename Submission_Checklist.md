@@ -30,7 +30,7 @@ Codveda requires: complete 2 tasks (we completed Level 2 Tasks 1-3 + Level 3 wha
 | `deliverables/Submission_By_Level/Level_3_Bonus_WhatIf_Analysis.xlsx` | **Level 3 submission file** (bonus what-if; see `18_WhatIf_House`) | [ ] opens |
 | `deliverables/Codveda_Advanced_Excel_Data_Analysis_Report.pdf` | Written report (project explanation/results) | [ ] opens |
 | `deliverables/Google_Sheets_Import/Google_Sheets_Import.xlsx` | Google Sheets import version (clean data + summary tables) | [ ] imports into Google Sheets |
-| `deliverables/Google_Sheets_Import/csv/` | Per-tab CSVs for Google Sheets | [ ] present |
+| `deliverables/Google_Sheets_Import/csv/` | 25 clean rectangular per-table CSVs (snake_case headers, CRLF, BOM) | [ ] present |
 | `index.html` + `assets/` + `web/` | React/Vite showcase website linking the updated formatted Excel files, every project, chart and deliverable | [ ] opens, shows formatted downloads |
 | `projects/` | Separate folder per task with objective, sources, formulas, steps, charts and findings | [ ] complete |
 | `projects/DATASETS.md` | Dataset catalogue and sources | [ ] complete |
@@ -100,6 +100,9 @@ styles header and explicit column width is verified (including all 9 native Pivo
 Excel readability polish: `python scripts/09_polish_excel.py` refreshes all four `.xlsx` deliverables
 with bold styled headings, 32pt header rows and sized columns without altering data or PivotTables.
 
+CSV cleanliness: `python scripts/10_polish_csv.py` standardises all 35 CSVs (raw, cleaned and
+Google Sheets tables) into rectangular, snake_case, UTF-8 BOM, CRLF, blank-free tables.
+
 ☐ Import workbook uploaded
 ☐ Executive_Summary and four data tabs visible
 ☐ Churn pivot rebuilt (international_plan; COUNTA and AVERAGE of churn)
@@ -153,6 +156,7 @@ git push -u origin main
 | --- | --- |
 | Workbook opens with no repair prompt | ☐ |
 | All four Excel files have clear styled headings and readable column widths | ☐ |
+| All 35 CSVs have clean snake_case headers, rectangular rows and no blank lines | ☐ |
 | `Ctrl + Alt + F9` recalculates without errors | ☐ |
 | Data → Refresh All updates all 9 pivots | ☐ |
 | No `#REF!`, `#NAME?`, `#DIV/0!` or `#VALUE!` cells | ☐ |

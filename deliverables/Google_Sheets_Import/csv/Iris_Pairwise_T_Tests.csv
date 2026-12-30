@@ -1,0 +1,4 @@
+﻿group_a,group_b,t,p,bonferroni_p
+Setosa,Versicolor,-39.29231762,0.0,0.0
+Setosa,Virginica,-49.30839257,0.0,0.0
+Versicolor,Virginica,-12.59515509,0.0,0.0
