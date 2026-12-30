@@ -333,6 +333,17 @@ figure.chart-tile figcaption { padding: 8px 12px; color: #1e2c45; font-size: 0.8
 .stat-pill { background: rgba(106, 168, 255, 0.1); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; font-size: 0.8rem; color: #c7ddff; }
 .file-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.86rem; font-weight: 700; }
 
+.notice {
+  background: rgba(244, 196, 107, 0.08);
+  border: 1px solid rgba(244, 196, 107, 0.32);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.notice strong { color: var(--gold); }
+
 .deliverable-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .deliverable {
   display: flex;

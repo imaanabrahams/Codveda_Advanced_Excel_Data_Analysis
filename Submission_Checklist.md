@@ -31,7 +31,7 @@ Codveda requires: complete 2 tasks (we completed Level 2 Tasks 1-3 + Level 3 wha
 | `deliverables/Codveda_Advanced_Excel_Data_Analysis_Report.pdf` | Written report (project explanation/results) | [ ] opens |
 | `deliverables/Google_Sheets_Import/Google_Sheets_Import.xlsx` | Google Sheets import version (clean data + summary tables) | [ ] imports into Google Sheets |
 | `deliverables/Google_Sheets_Import/csv/` | Per-tab CSVs for Google Sheets | [ ] present |
-| `index.html` + `assets/` | Showcase website linking every project, chart and deliverable | [ ] opens |
+| `index.html` + `assets/` | Showcase website linking the updated formatted Excel files, every project, chart and deliverable | [ ] opens, shows formatted downloads |
 | `projects/` | Separate folder per task with objective, sources, formulas, steps, charts and findings | [ ] complete |
 | `projects/DATASETS.md` | Dataset catalogue and sources | [ ] complete |
 | `README.md` | Project overview + GitHub-ready explanation | [ ] clear |
@@ -94,7 +94,11 @@ for a two-minute manual import.
 4. Choose **Insert new sheets** and import.
 5. Recreate the pivots with **Insert → Pivot table** using the steps in the pack README.
 
-Run `python scripts/08_verify_site_and_docs.py` to confirm every website/documentation link and file is accessible.
+Run `python scripts/08_verify_site_and_docs.py` to confirm every website/documentation link, file,
+styles header and explicit column width is verified (including all 9 native PivotTables).
+
+Excel readability polish: `python scripts/09_polish_excel.py` refreshes all four `.xlsx` deliverables
+with bold styled headings, 32pt header rows and sized columns without altering data or PivotTables.
 
 ☐ Import workbook uploaded
 ☐ Executive_Summary and four data tabs visible
@@ -147,6 +151,7 @@ git push -u origin main
 | Check | Status |
 | --- | --- |
 | Workbook opens with no repair prompt | ☐ |
+| All four Excel files have clear styled headings and readable column widths | ☐ |
 | `Ctrl + Alt + F9` recalculates without errors | ☐ |
 | Data → Refresh All updates all 9 pivots | ☐ |
 | No `#REF!`, `#NAME?`, `#DIV/0!` or `#VALUE!` cells | ☐ |

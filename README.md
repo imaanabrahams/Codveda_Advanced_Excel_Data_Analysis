@@ -60,7 +60,7 @@ data/
   cleaned/                                           cleaned CSVs and sentiment label map
 docs/                                                assignment brief
 report_assets/metrics.json                           authoritative results
-scripts/                                             rebuild + verification pipeline (01-08)
+scripts/                                             rebuild + verification + Excel polish pipeline (01-09)
 projects/                                            one folder per task + DATASETS.md
   task-1-data-cleaning/                              objective, sources, formulas, steps, charts, findings
   task-2-pivot-dashboards/
@@ -89,7 +89,7 @@ requirements.txt
 
 ## Quick start
 
-1. Open `deliverables/Codveda_Advanced_Excel_Data_Analysis.xlsx` in Excel 2021 or Microsoft 365.
+1. Open the formatted `deliverables/Codveda_Advanced_Excel_Data_Analysis.xlsx` in Excel 2021 or Microsoft 365.
 2. Enable editing, then press **Ctrl + Alt + F9** to force a full recalculation.
 3. Click inside any PivotTable and choose **Data → Refresh All**.
 4. Read `20_ReadMe` for the tour, then `01_Dashboard` for the one-page story.
@@ -108,7 +108,12 @@ python scripts/04_add_pivots.py        # requires Microsoft Excel (COM)
 python scripts/05_verify_workbook.py
 python scripts/06_build_report.py
 python scripts/07_export_google_sheets.py
+python scripts/09_polish_excel.py       # clear headings + sized columns, preserves PivotTables
 ```
+
+`scripts/09_polish_excel.py` patches only worksheet `<cols>` and header-row styles/heights across
+all four delivered `.xlsx` files (main, Level 2, Level 3 and Google Sheets import), so native
+PivotTables, PivotCharts, Excel Tables and formulas are preserved byte-for-byte.
 
 `pandas` is deliberately **not** required — an application-control policy on the build machine
 blocked its DLL, so the pipeline uses the standard library plus numpy, scipy and matplotlib. See
@@ -122,8 +127,10 @@ last run passed on all 21 sheets with no error cells.
 
 `scripts/08_verify_site_and_docs.py` checks that every relative link in `index.html` and
 `projects/**/README.md` resolves, that all 18 chart PNGs and all deliverables exist and are valid,
-and that the key metrics in `report_assets/metrics.json` remain consistent. It uses only the Python
-standard library, so it can be run anywhere.
+and that the key metrics in `report_assets/metrics.json` remain consistent. It also verifies that
+all four Excel files have explicit widths on every used column, bold styled headers with >=30pt
+header rows, and all 9 native PivotTables intact. It uses only the Python standard library plus
+`openpyxl`, so it can be run anywhere.
 
 ## Google Sheets
 

@@ -16,6 +16,9 @@ import zipfile
 from html.parser import HTMLParser
 from pathlib import Path
 
+import openpyxl
+from openpyxl.utils import get_column_letter
+
 ROOT = Path(__file__).resolve().parents[1]
 METRICS = ROOT / "report_assets" / "metrics.json"
 
@@ -102,6 +105,51 @@ def verify_http(targets, failures):
     finally:
         httpd.shutdown()
         httpd.server_close()
+
+
+def verify_excel_readability(failures):
+    paths = [
+        ROOT / "deliverables" / "Codveda_Advanced_Excel_Data_Analysis.xlsx",
+        ROOT / "deliverables" / "Submission_By_Level" / "Level_2_Advanced_Excel_Data_Analysis.xlsx",
+        ROOT / "deliverables" / "Submission_By_Level" / "Level_3_Bonus_WhatIf_Analysis.xlsx",
+        ROOT / "deliverables" / "Google_Sheets_Import" / "Google_Sheets_Import.xlsx",
+    ]
+    header_rows = {
+        "05_Sentiment_Data": 1, "06_Sentiment_Label_Map": 4, "07_Churn_Data": 1,
+        "08_House_Data": 1, "09_Iris_Data": 1, "Sentiment_Data": 1,
+        "Sentiment_Label_Map": 1, "Churn_Data": 1, "House_Data": 1,
+        "Iris_Data": 1, "Executive_Summary": 1, "Churn_Summary": 1,
+        "Sentiment_Summary": 1, "House_Model": 1, "Iris_Stats": 1, "README": 1,
+    }
+    checks = 0
+    for path in paths:
+        if not path.exists():
+            continue
+        wb = openpyxl.load_workbook(path)
+        with zipfile.ZipFile(path) as zf:
+            pivots = [n for n in zf.namelist() if n.startswith("xl/pivotTables/pivotTable") and n.endswith(".xml")]
+        if path.name != "Google_Sheets_Import.xlsx":
+            check(len(pivots) == 9, f"{path.name}: expected 9 PivotTables, found {len(pivots)}", failures)
+            checks += 1
+        for ws in wb.worksheets:
+            missing = [c for c in range(1, ws.max_column + 1)
+                       if ws.column_dimensions[get_column_letter(c)].width is None]
+            check(not missing, f"{path.name} / {ws.title}: missing explicit widths for columns {missing}", failures)
+            checks += 1
+            hr = header_rows.get(ws.title)
+            if hr:
+                height = ws.row_dimensions[hr].height or 0
+                check(height >= 30, f"{path.name} / {ws.title}: header row {hr} height {height} < 30", failures)
+                checks += 1
+                for c in range(1, ws.max_column + 1):
+                    cell = ws.cell(hr, c)
+                    if cell.value is None:
+                        continue
+                    check(bool(cell.font.b) and cell.fill.fgColor.rgb not in (None, "00000000"),
+                          f"{path.name} / {ws.title}!{cell.coordinate}: header not styled", failures)
+                    checks += 1
+        wb.close()
+    return checks
 
 
 def main():
@@ -215,6 +263,7 @@ def main():
         if resolve_relative(ROOT / "index.html", value) is not None
     })
     checks += verify_http(http_targets, failures)
+    checks += verify_excel_readability(failures)
 
     print(f"\nChecks run: {checks}")
     if failures:
