@@ -8,6 +8,7 @@ import http.server
 import json
 import re
 import socketserver
+import subprocess
 import sys
 import threading
 import urllib.parse
@@ -157,7 +158,10 @@ def main():
     checks = 0
 
     required = [
-        "index.html", "assets/site.css", "assets/site.js",
+        "index.html", "package.json", "vite.config.js",
+        "web/index.html", "web/src/main.jsx", "web/src/App.jsx",
+        "web/src/data.jsx", "web/src/styles.css",
+        "scripts/publish_build.mjs", "scripts/render_react.mjs",
         "README.md", "How_To_Recreate_This_Project.md", "Submission_Checklist.md",
         "requirements.txt", "projects/README.md", "projects/DATASETS.md",
         "deliverables/Codveda_Advanced_Excel_Data_Analysis.xlsx",
@@ -174,8 +178,25 @@ def main():
         check(path.exists() and path.stat().st_size > 0, f"Missing or empty: {rel}", failures)
     checks += len(required)
 
-    html = verify_html(ROOT / "index.html", failures)
-    checks += len(html.links)
+    built_page = (ROOT / "index.html").read_text(encoding="utf-8")
+    check('<div id="root"></div>' in built_page, "Built index.html must mount the React root", failures)
+    check(re.search(r'src="\./assets/[^"]+\.js"', built_page) is not None,
+          "Built index.html must load a bundled React JS file", failures)
+    check(re.search(r'href="\./assets/[^"]+\.css"', built_page) is not None,
+          "Built index.html must load a bundled CSS file", failures)
+    checks += 3
+
+    render_target = ROOT / ".react_render_check.html"
+    try:
+        subprocess.run(
+            ["node", "scripts/render_react.mjs", str(render_target)],
+            cwd=str(ROOT), check=True, capture_output=True, text=True,
+        )
+        html = verify_html(render_target, failures)
+        checks += len(html.links)
+        rendered = render_target.read_text(encoding="utf-8")
+    finally:
+        render_target.unlink(missing_ok=True)
 
     md_docs = [ROOT / "README.md", ROOT / "How_To_Recreate_This_Project.md",
                ROOT / "Submission_Checklist.md"]
@@ -208,11 +229,10 @@ def main():
               f"Invalid chart PNG: {chart.name}", failures)
     checks += len(charts)
 
-    page = (ROOT / "index.html").read_text(encoding="utf-8")
-    gallery = page.split('id="gallery"', 1)[1].split("</div>", 1)[0]
-    check(page.count('class="project-panel"') == 4, "Website should showcase 4 project panels", failures)
+    gallery = rendered.split('id="gallery"', 1)[1].split("</div>", 1)[0]
+    check(rendered.count('class="project-panel"') == 4, "Website should showcase 4 project panels", failures)
     check(gallery.count('class="chart-tile"') == 18, "Gallery should contain 18 chart tiles", failures)
-    check(page.count('data-caption=') == 35, "Expected 35 captioned charts (1 hero + 16 project + 18 gallery)", failures)
+    check(rendered.count('data-caption=') == 35, "Expected 35 captioned charts (1 hero + 16 project + 18 gallery)", failures)
     checks += 3
 
     for rel in [r for r in required if r.endswith((".xlsx", ".docx"))]:
@@ -220,7 +240,7 @@ def main():
         if path.exists():
             check(zipfile.is_zipfile(path), f"Not a valid Office file: {rel}", failures)
             checks += 1
-    pdf = ROOT / required[10]
+    pdf = ROOT / "deliverables" / "Codveda_Advanced_Excel_Data_Analysis_Report.pdf"
     if pdf.exists():
         check(pdf.read_bytes().startswith(b"%PDF"), "Report PDF missing %PDF header", failures)
         checks += 1
@@ -261,6 +281,8 @@ def main():
         value.split("#", 1)[0].split("?", 1)[0]
         for _, value in html.links
         if resolve_relative(ROOT / "index.html", value) is not None
+    } | {
+        "assets/" + f.name for f in (ROOT / "assets").iterdir() if f.is_file()
     })
     checks += verify_http(http_targets, failures)
     checks += verify_excel_readability(failures)

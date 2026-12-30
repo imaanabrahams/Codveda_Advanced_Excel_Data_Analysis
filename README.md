@@ -12,9 +12,11 @@ repository, so the numbers can be audited and rebuilt.
 
 ## Website & project folders
 
-Open [`index.html`](index.html) locally, or enable **GitHub Pages** (Settings → Pages → Deploy from
-a branch → `main` / `(root)`) to publish the interactive showcase of all four projects, their
-datasets, formulas, charts and findings, with direct links to every file.
+The showcase website is a **React + Vite** app. Source lives under [`web/`](web/index.html);
+`npm install && npm run build` publishes the static bundle to root [`index.html`](index.html) and
+`assets/` so **GitHub Pages** (Settings → Pages → Deploy from a branch → `main` / `(root)`) serves it
+with no extra build step. Run `npm run dev` for local development. The data/Excel pipeline remains
+Python (React is the front end only).
 
 Each task has its own documented folder under [`projects/`](projects/README.md):
 
@@ -60,7 +62,9 @@ data/
   cleaned/                                           cleaned CSVs and sentiment label map
 docs/                                                assignment brief
 report_assets/metrics.json                           authoritative results
-scripts/                                             rebuild + verification + Excel polish pipeline (01-09)
+scripts/                                             rebuild + verification + Excel polish + React publish pipeline
+web/                                                 React + Vite website source (App.jsx, data.jsx, styles.css)
+package.json, vite.config.js                         React dependencies and build configuration
 projects/                                            one folder per task + DATASETS.md
   task-1-data-cleaning/                              objective, sources, formulas, steps, charts, findings
   task-2-pivot-dashboards/
@@ -97,6 +101,13 @@ requirements.txt
 The PDF report is the fastest way to review the findings without opening Excel. The DOCX is there
 if you want to edit the wording.
 
+To rebuild the React website after editing `web/src/`:
+
+```powershell
+npm install
+npm run build        # renders React and publishes index.html + assets/
+```
+
 ## Rebuild from scratch
 
 ```powershell
@@ -125,12 +136,12 @@ blocked its DLL, so the pipeline uses the standard library plus numpy, scipy and
 every sheet for Excel error values and checks key cells against `report_assets/metrics.json`. The
 last run passed on all 21 sheets with no error cells.
 
-`scripts/08_verify_site_and_docs.py` checks that every relative link in `index.html` and
-`projects/**/README.md` resolves, that all 18 chart PNGs and all deliverables exist and are valid,
-and that the key metrics in `report_assets/metrics.json` remain consistent. It also verifies that
-all four Excel files have explicit widths on every used column, bold styled headers with >=30pt
-header rows, and all 9 native PivotTables intact. It uses only the Python standard library plus
-`openpyxl`, so it can be run anywhere.
+`scripts/08_verify_site_and_docs.py` server-renders the React app (`scripts/render_react.mjs`) and
+checks that every relative link in the rendered page, `README.md`, `How_To_Recreate_This_Project.md`,
+`Submission_Checklist.md` and `projects/**/README.md` resolves; it also checks all 18 chart PNGs,
+deliverables, bundled React assets, metrics in `report_assets/metrics.json`, and that all four Excel
+files have explicit widths on every used column, bold styled headers with >=30pt header rows, and
+all 9 native PivotTables intact. It requires Node.js plus Python `openpyxl`.
 
 ## Google Sheets
 
