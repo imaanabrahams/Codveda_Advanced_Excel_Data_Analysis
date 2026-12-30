@@ -113,6 +113,8 @@ pre code { background: none; padding: 0; color: inherit; }
 }
 .nav-links a:hover, .nav-links a.active { color: var(--text); background: rgba(106, 168, 255, 0.12); text-decoration: none; }
 .nav-links a.active { color: var(--accent); }
+.nav-links a.nav-download { color: #061821; background: var(--accent); font-weight: 800; }
+.nav-links a.nav-download:hover { color: #061821; background: #62dcc4; }
 .nav-toggle {
   display: none;
   background: none;
@@ -154,6 +156,41 @@ h1 span { color: var(--accent); }
 .lead { color: var(--muted); font-size: 1.08rem; max-width: 60ch; margin: 0 0 26px; }
 .meta { color: var(--muted); font-size: 0.9rem; margin: 16px 0 0; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.quick-downloads {
+  margin-top: 20px;
+  padding: 16px;
+  background: rgba(20, 32, 56, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.quick-downloads-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 12px;
+  margin-bottom: 12px;
+}
+.quick-downloads-heading strong { color: var(--text); font-size: 0.94rem; }
+.quick-downloads-heading span { color: var(--muted); font-size: 0.8rem; }
+.quick-download-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.quick-download {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(106, 168, 255, 0.07);
+  color: var(--text);
+}
+.quick-download:hover { text-decoration: none; border-color: var(--accent); background: var(--bg-card-hover); }
+.quick-download > span:first-child { display: grid; gap: 2px; min-width: 0; }
+.quick-download small { color: var(--accent); font-size: 0.64rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.quick-download strong { overflow-wrap: anywhere; font-size: 0.78rem; line-height: 1.3; }
+.download-icon { flex: 0 0 auto; color: var(--accent); font-size: 1.15rem; font-weight: 800; }
+.quick-download-more { display: inline-block; margin-top: 11px; font-size: 0.81rem; font-weight: 700; }
 .btn {
   display: inline-flex;
   align-items: center;
@@ -413,6 +450,7 @@ footer { padding: 36px 0 48px; color: var(--muted); font-size: 0.88rem; }
   }
   .nav-links.open { display: flex; }
   .task-nav, .kpi-strip, .deliverable-grid { grid-template-columns: 1fr; }
+  .quick-download-grid { grid-template-columns: 1fr; }
   .hero { padding: 48px 0 36px; }
   .project-panel { padding: 20px; }
 }

@@ -4,6 +4,8 @@ import {
   galleryFilters, galleryCharts, deliverables,
 } from "./data.jsx";
 
+const workbookDownloads = deliverables.filter((item) => item.type.startsWith("Excel"));
+
 function ChartTile({ src, alt, caption, title, topic, onOpen }) {
   return (
     <figure className="chart-tile" data-topic={topic}>
@@ -114,7 +116,7 @@ export default function App() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className={activeSection === link.href ? "active" : ""}
+                    className={`${activeSection === link.href ? "active" : ""}${link.action ? " nav-download" : ""}`}
                     onClick={() => setNavOpen(false)}
                   >{link.label}</a>
                 </li>
@@ -138,6 +140,24 @@ export default function App() {
                   <a className="btn btn-primary" href="#projects">Explore the 4 projects →</a>
                   <a className="btn btn-secondary" href="deliverables/Codveda_Advanced_Excel_Data_Analysis.xlsx?v=2">Download formatted workbook</a>
                   <a className="btn btn-secondary" href="deliverables/Codveda_Advanced_Excel_Data_Analysis_Report.pdf">Read report (PDF)</a>
+                </div>
+                <div className="quick-downloads" aria-label="Download Excel workbooks">
+                  <div className="quick-downloads-heading">
+                    <strong>Download the Excel files</strong>
+                    <span>Formatted workbooks, ready to open</span>
+                  </div>
+                  <div className="quick-download-grid">
+                    {workbookDownloads.map((item) => (
+                      <a className="quick-download" href={item.href} download key={item.href}>
+                        <span>
+                          <small>{item.type}</small>
+                          <strong>{item.title}</strong>
+                        </span>
+                        <span className="download-icon" aria-hidden="true">↓</span>
+                      </a>
+                    ))}
+                  </div>
+                  <a className="quick-download-more" href="#deliverables">View all project files and downloads ↓</a>
                 </div>
                 <p className="meta">By <strong>Imaan Abrahams</strong> · December 2026 ·
                   <a href="projects/DATASETS.md">Dataset sources</a> ·

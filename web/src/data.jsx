@@ -3,7 +3,7 @@ export const navLinks = [
   { href: "#projects", label: "Projects" },
   { href: "#datasets", label: "Datasets" },
   { href: "#charts", label: "Charts" },
-  { href: "#deliverables", label: "Downloads" },
+  { href: "#deliverables", label: "Download files", action: true },
   { href: "projects/README.md", label: "Docs" },
 ];
 
