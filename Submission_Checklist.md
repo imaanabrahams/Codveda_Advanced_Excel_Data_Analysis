@@ -31,7 +31,9 @@ Codveda requires: complete 2 tasks (we completed Level 2 Tasks 1-3 + Level 3 wha
 | `deliverables/Codveda_Advanced_Excel_Data_Analysis_Report.pdf` | Written report (project explanation/results) | [ ] opens |
 | `deliverables/Google_Sheets_Import/Google_Sheets_Import.xlsx` | Google Sheets import version (clean data + summary tables) | [ ] imports into Google Sheets |
 | `deliverables/Google_Sheets_Import/csv/` | Per-tab CSVs for Google Sheets | [ ] present |
-| `LinkedIn_Video_Script.md` | Video script (what/why/tools/how/results) | [ ] used for recording |
+| `index.html` + `assets/` | Showcase website linking every project, chart and deliverable | [ ] opens |
+| `projects/` | Separate folder per task with objective, sources, formulas, steps, charts and findings | [ ] complete |
+| `projects/DATASETS.md` | Dataset catalogue and sources | [ ] complete |
 | `README.md` | Project overview + GitHub-ready explanation | [ ] clear |
 
 ---
@@ -92,6 +94,8 @@ for a two-minute manual import.
 4. Choose **Insert new sheets** and import.
 5. Recreate the pivots with **Insert → Pivot table** using the steps in the pack README.
 
+Run `python scripts/08_verify_site_and_docs.py` to confirm every website/documentation link and file is accessible.
+
 ☐ Import workbook uploaded
 ☐ Executive_Summary and four data tabs visible
 ☐ Churn pivot rebuilt (international_plan; COUNTA and AVERAGE of churn)
@@ -128,7 +132,7 @@ git push -u origin main
 
 ## 7. LinkedIn
 
-☐ 3-minute video recorded using `LinkedIn_Video_Script.md`
+☐ 3-minute video recorded (what / why / tools / how / results)
 ☐ Caption includes the headline findings
 ☐ `@Codveda` tagged
 ☐ `#CodvedaJourney` and `#CodvedaExperience` included

@@ -10,6 +10,23 @@ repository, so the numbers can be audited and rebuilt.
 
 ![Executive dashboard](charts/linkedin_dashboard.png)
 
+## Website & project folders
+
+Open [`index.html`](index.html) locally, or enable **GitHub Pages** (Settings → Pages → Deploy from
+a branch → `main` / `(root)`) to publish the interactive showcase of all four projects, their
+datasets, formulas, charts and findings, with direct links to every file.
+
+Each task has its own documented folder under [`projects/`](projects/README.md):
+
+| Task | Folder | Datasets |
+| --- | --- | --- |
+| Level 2 · Task 1 — Data Cleaning & Preprocessing | [`projects/task-1-data-cleaning/`](projects/task-1-data-cleaning/README.md) | All 4 |
+| Level 2 · Task 2 — Pivot Tables & Dashboards | [`projects/task-2-pivot-dashboards/`](projects/task-2-pivot-dashboards/README.md) | Churn, Sentiment |
+| Level 2 · Task 3 — Statistical & Data Analysis | [`projects/task-3-statistical-analysis/`](projects/task-3-statistical-analysis/README.md) | All 4 |
+| Level 3 · Task 3 — What-If Analysis (bonus) | [`projects/task-4-what-if-analysis/`](projects/task-4-what-if-analysis/README.md) | House |
+
+Dataset origins and raw/cleaned file links: [`projects/DATASETS.md`](projects/DATASETS.md).
+
 ---
 
 ## Headline results
@@ -43,10 +60,15 @@ data/
   cleaned/                                           cleaned CSVs and sentiment label map
 docs/                                                assignment brief
 report_assets/metrics.json                           authoritative results
-scripts/                                             rebuild pipeline (01-07)
+scripts/                                             rebuild + verification pipeline (01-08)
+projects/                                            one folder per task + DATASETS.md
+  task-1-data-cleaning/                              objective, sources, formulas, steps, charts, findings
+  task-2-pivot-dashboards/
+  task-3-statistical-analysis/
+  task-4-what-if-analysis/
+index.html, assets/                                  static project showcase website
 README.md
 How_To_Recreate_This_Project.md
-LinkedIn_Video_Script.md
 Submission_Checklist.md
 requirements.txt
 ```
@@ -98,6 +120,11 @@ blocked its DLL, so the pipeline uses the standard library plus numpy, scipy and
 every sheet for Excel error values and checks key cells against `report_assets/metrics.json`. The
 last run passed on all 21 sheets with no error cells.
 
+`scripts/08_verify_site_and_docs.py` checks that every relative link in `index.html` and
+`projects/**/README.md` resolves, that all 18 chart PNGs and all deliverables exist and are valid,
+and that the key metrics in `report_assets/metrics.json` remain consistent. It uses only the Python
+standard library, so it can be run anywhere.
+
 ## Google Sheets
 
 Google Sheets cannot host native Excel PivotTable objects, so the import pack provides the cleaned
@@ -113,9 +140,12 @@ Target shared sheet:
 
 ## Data sources
 
-All four datasets were supplied as part of the Codveda assignment: `iris.csv` (150 rows),
-`house.csv` (506 rows), `sentiment.csv` (732 rows) and the two churn files
-(`churn-bigml-80.csv` + `churn-bigml-20.csv`, 3,333 customers).
+All four datasets were supplied as part of the Codveda assignment and are committed under
+`data/raw/`: `iris.csv` (150 rows, Fisher/UCI Iris), `house.csv` (506 rows, UCI Boston Housing),
+`sentiment.csv` (732 rows, social-media posts with emotion labels) and the two churn files
+`churn-bigml-80.csv` + `churn-bigml-20.csv` (3,333 customers, BigML telecom churn split).
+See [`projects/DATASETS.md`](projects/DATASETS.md) for the per-dataset source table,
+raw/cleaned file links and field provenance.
 
 ## Author
 

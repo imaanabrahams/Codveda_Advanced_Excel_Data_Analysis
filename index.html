@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codveda Advanced Excel &amp; Data Analysis Portfolio — Imaan Abrahams</title>
+  <meta name="description" content="Four dataset-driven Excel analysis projects: data cleaning, PivotTables and dashboards, statistical analysis, and house-price what-if modelling. Explore objectives, sources, formulas, charts and findings.">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#top"><span class="brand-mark">IA</span> Excel &amp; Data Analysis Portfolio</a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#datasets">Datasets</a></li>
+          <li><a href="#charts">Charts</a></li>
+          <li><a href="#deliverables">Downloads</a></li>
+          <li><a href="projects/README.md">Docs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Codveda Technology · Data Analysis Internship</span>
+            <h1>Advanced Excel &amp; <span>Data Analysis</span> Portfolio</h1>
+            <p class="lead">Four real datasets, 4,696 clean records, 21 Excel sheets, 9 native PivotTables,
+              a full statistical workbench and a live what-if model — organised as four accessible
+              projects with transparent methods, charts and interpretations.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#projects">Explore the 4 projects &rarr;</a>
+              <a class="btn btn-secondary" href="deliverables/Codveda_Advanced_Excel_Data_Analysis.xlsx">Download workbook</a>
+              <a class="btn btn-secondary" href="deliverables/Codveda_Advanced_Excel_Data_Analysis_Report.pdf">Read report (PDF)</a>
+            </div>
+            <p class="meta">By <strong>Imaan Abrahams</strong> · December 2026 ·
+              <a href="projects/DATASETS.md">Dataset sources</a> ·
+              <a href="How_To_Recreate_This_Project.md">Reproducibility guide</a></p>
+          </div>
+          <figure class="hero-visual">
+            <img src="charts/linkedin_dashboard.png" alt="Executive dashboard with KPI cards and charts for churn, sentiment, house prices and iris" data-caption="Executive dashboard — headline findings across all four datasets">
+            <figcaption>Executive dashboard · click to enlarge</figcaption>
+          </figure>
+        </div>
+        <div class="kpi-strip" id="overview">
+          <div class="kpi"><strong>4,696</strong><span>Clean records across 4 datasets</span></div>
+          <div class="kpi"><strong>9 + 9</strong><span>Native PivotTables &amp; PivotCharts</span></div>
+          <div class="kpi"><strong>14.49%</strong><span>Churn · Intl plan 3.69&times; risk</span></div>
+          <div class="kpi"><strong>0.679</strong><span>House model R&sup2; · RM +$4,515/room</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2>Projects organised by task</h2>
+          <p>Each task has its own folder with an objective, dataset sources, formulas, analysis steps,
+            charts, interpretation and key findings. Start with a card below or jump straight into its
+            full write-up.</p>
+        </div>
+
+        <div class="task-nav">
+          <a class="task-card" href="#task-1">
+            <span class="task-tag">Level 2 · Task 1</span>
+            <h3>Data Cleaning &amp; Preprocessing</h3>
+            <p>Repair 4 raw datasets, map 191 labels, engineer 30+ fields.</p>
+            <span class="more">View project &rarr;</span>
+          </a>
+          <a class="task-card" href="#task-2">
+            <span class="task-tag">Level 2 · Task 2</span>
+            <h3>Pivot Tables &amp; Dashboards</h3>
+            <p>9 native PivotTables, PivotCharts and live formula dashboards.</p>
+            <span class="more">View project &rarr;</span>
+          </a>
+          <a class="task-card" href="#task-3">
+            <span class="task-tag">Level 2 · Task 3</span>
+            <h3>Statistical &amp; Data Analysis</h3>
+            <p>ANOVA, OLS regression, chi-square, t-tests and diagnostics.</p>
+            <span class="more">View project &rarr;</span>
+          </a>
+          <a class="task-card" href="#task-4">
+            <span class="task-tag bonus">Level 3 · Task 3 · Bonus</span>
+            <h3>Scenario &amp; What-If Analysis</h3>
+            <p>Goal Seek, scenarios, sensitivity tables and Monte Carlo.</p>
+            <span class="more">View project &rarr;</span>
+          </a>
+        </div>
+
+        <!-- TASK 1 -->
+        <article class="project-panel" id="task-1">
+          <div class="project-top">
+            <div>
+              <span class="task-tag">Level 2 · Task 1 · Core</span>
+              <h3>Data Cleaning &amp; Preprocessing</h3>
+              <p class="objective"><strong>Objective:</strong> Convert four messy, differently structured raw
+                datasets into an auditable, analysis-ready data layer with every repair documented.</p>
+            </div>
+            <div class="project-links">
+              <a class="chip" href="projects/task-1-data-cleaning/README.md">Full project README</a>
+              <a class="chip" href="data/cleaned/sentiment_label_map.csv">191-label map</a>
+              <a class="chip" href="scripts/01_clean_and_analyze.py">Cleaning script</a>
+            </div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-box">
+              <h4>Datasets &amp; sources</h4>
+              <ul>
+                <li><a href="data/raw/sentiment.csv">sentiment.csv</a> (732 rows) — supplied by Codveda as <code>3) Sentiment dataset.csv</code> &rarr; <a href="data/cleaned/sentiment_cleaned.csv">710 clean rows</a></li>
+                <li><a href="data/raw/churn-bigml-80.csv">churn-bigml-80.csv</a> + <a href="data/raw/churn-bigml-20.csv">churn-bigml-20.csv</a> (3,333 rows) — BigML 80/20 split supplied by Codveda &rarr; <a href="data/cleaned/churn_cleaned.csv">churn_cleaned.csv</a></li>
+                <li><a href="data/raw/house.csv">house.csv</a> (506 rows) — UCI Boston Housing, supplied headerless as <code>4) house Prediction Data Set.csv</code> &rarr; <a href="data/cleaned/house_cleaned.csv">house_cleaned.csv</a></li>
+                <li><a href="data/raw/iris.csv">iris.csv</a> (150 rows) — Fisher/UCI Iris, supplied by Codveda &rarr; <a href="data/cleaned/iris_cleaned.csv">147 clean rows</a></li>
+              </ul>
+              <p><a href="projects/DATASETS.md">Full provenance &amp; field dictionary &rarr;</a></p>
+            </div>
+            <div class="detail-box">
+              <h4>Analysis steps</h4>
+              <ol>
+                <li>Inspect headers, delimiters, dtypes, missing values and duplicates.</li>
+                <li>Drop 2 unnamed index columns; append churn 80/20 with a source flag; insert 14 Boston headers.</li>
+                <li>Trim whitespace, standardise casing, coerce text numbers and <code>TRUE/FALSE</code> to <code>1/0</code>.</li>
+                <li>Map 191 raw sentiment/emotion labels to 3 polarities; remove 22 sentiment + 3 iris duplicates.</li>
+                <li>Engineer 30+ fields (<code>engagement</code>, <code>total_charge</code>, <code>price_band</code>, <code>petal_area</code>, etc.) and publish Excel Tables + cleaning log.</li>
+              </ol>
+            </div>
+            <div class="detail-box">
+              <h4>Relevant formulas &amp; techniques</h4>
+              <ul class="formula-list">
+                <li><strong>Clean text &amp; fix casing</strong><code>=TRIM(CLEAN(SUBSTITUTE(A2,CHAR(160)," ")))</code>, <code>=PROPER(TRIM(B2))</code></li>
+                <li><strong>Map 191 labels to 3 polarities</strong><code>=XLOOKUP(raw_label,'06_Sentiment_Label_Map'!$B$4:$B$194,'06_Sentiment_Label_Map'!$D$4:$D$194,"Not found")</code></li>
+                <li><strong>Binary target &amp; numeric coercion</strong><code>=IF(UPPER(TRIM(T2))="TRUE",1,0)</code>, <code>=VALUE(...)</code></li>
+                <li><strong>Engineered bands &amp; flags</strong><code>=IFS(...)</code>, <code>=SUM(...)</code>, <code>=IF(medv&gt;=50,1,0)</code></li>
+                <li><strong>Structural tools</strong>Power Query Append, Text to Columns, Remove Duplicates</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4>Interpretation of outputs</h4>
+              <p>After label mapping, sentiment resolves into 434 Positive (61.1%), 191 Negative (26.9%)
+                and 85 Neutral (12.0%). The Boston price histogram is right-skewed around $22.53k with
+                a visible spike of <strong>16 censored $50k values</strong> — flagged, not deleted, so
+                downstream statistics are interpreted honestly.</p>
+              <p><a href="deliverables/Codveda_Advanced_Excel_Data_Analysis.xlsx">Workbook sheets 03_Data_Dictionary, 04_Cleaning_Log, 05–09 &rarr;</a></p>
+            </div>
+          </div>
+          <div class="chart-row">
+            <figure class="chart-tile"><img src="charts/sentiment_polarity_donut.png" alt="Sentiment polarity donut chart" data-caption="Sentiment polarity after cleaning — 61.1% Positive, 26.9% Negative, 12.0% Neutral"><figcaption>Polarity after label mapping</figcaption></figure>
+            <figure class="chart-tile"><img src="charts/house_price_hist.png" alt="Boston house price histogram" data-caption="House price distribution after header repair — 16 records at the $50k ceiling"><figcaption>Price distribution &amp; $50k censoring</figcaption></figure>
+          </div>
+          <div class="findings">
+            <h4>Key findings &amp; insights</h4>
+            <ul>
+              <li><strong>4,696 clean records</strong> delivered; 25 exact duplicates removed (22 sentiment, 3 iris), zero in churn or house.</li>
+              <li>Sentiment's core issue was <strong>label cardinality</strong> (191 inconsistent strings), solved with a transparent lookup table rather than silent recoding.</li>
+              <li>Appending the BigML 80/20 churn files produces a complete 3,333-customer table with provenance preserved.</li>
+              <li>16 capped $50k house prices and high-crime outliers are documented source properties that shape model interpretation.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- TASK 2 -->
+        <article class="project-panel" id="task-2">
+          <div class="project-top">
+            <div>
+              <span class="task-tag">Level 2 · Task 2 · Core</span>
+              <h3>Pivot Tables, Pivot Charts &amp; Dashboards</h3>
+              <p class="objective"><strong>Objective:</strong> Build interactive, decision-ready dashboards
+                that expose churn drivers and sentiment patterns through live formulas and native Excel PivotTables.</p>
+            </div>
+            <div class="project-links">
+              <a class="chip" href="projects/task-2-pivot-dashboards/README.md">Full project README</a>
+              <a class="chip" href="deliverables/Submission_By_Level/Level_2_Advanced_Excel_Data_Analysis.xlsx">Level 2 file</a>
+              <a class="chip" href="scripts/04_add_pivots.py">Pivot script</a>
+            </div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-box">
+              <h4>Datasets &amp; sources</h4>
+              <ul>
+                <li><a href="data/cleaned/churn_cleaned.csv">churn_cleaned.csv</a> — 3,333 customers from BigML <a href="data/raw/churn-bigml-80.csv">80%</a> + <a href="data/raw/churn-bigml-20.csv">20%</a> files supplied by Codveda.</li>
+                <li><a href="data/cleaned/sentiment_cleaned.csv">sentiment_cleaned.csv</a> — 710 posts from <a href="data/raw/sentiment.csv">sentiment.csv</a> supplied by Codveda.</li>
+              </ul>
+              <p>Two dashboard layers: <code>COUNTIFS</code>/<code>AVERAGEIF</code> formula summaries plus <strong>9 real PivotTables and 9 PivotCharts</strong> (5 churn, 4 sentiment).</p>
+            </div>
+            <div class="detail-box">
+              <h4>Analysis steps</h4>
+              <ol>
+                <li>Segment churn by international plan, voice mail, service-call band, state and high-value flag.</li>
+                <li>Segment sentiment by polarity, platform, country and year.</li>
+                <li>Build formula-driven KPI cards and summary tables that update with cleaned data.</li>
+                <li>Insert 9 native PivotTables with paired PivotCharts via Excel COM and compose the executive dashboard.</li>
+                <li>Recalculate with <code>Ctrl+Alt+F9</code>, refresh pivots and verify all key cells.</li>
+              </ol>
+            </div>
+            <div class="detail-box">
+              <h4>Relevant formulas</h4>
+              <ul class="formula-list">
+                <li><strong>Segment count &amp; churned</strong><code>=COUNTIFS('07_Churn_Data'!$D$2:$D$3334,$A6)</code> and <code>=COUNTIFS(...,'07_Churn_Data'!$T$2:$T$3334,1)</code></li>
+                <li><strong>Overall churn rate</strong><code>=COUNTIF('07_Churn_Data'!$T$2:$T$3334,1)/COUNTA('07_Churn_Data'!$T$2:$T$3334)</code> &rarr; 14.49%</li>
+                <li><strong>Relative risk</strong><code>=churn_Yes/churn_No</code> &rarr; 42.41% / 11.50% = 3.69&times;</li>
+                <li><strong>Sentiment average engagement</strong><code>=AVERAGEIF('05_Sentiment_Data'!$D$2:$D$711,$A6,'05_Sentiment_Data'!$S$2:$S$711)</code></li>
+                <li><strong>Cross-tab counts</strong><code>=COUNTIFS('05_Sentiment_Data'!$M$2:$M$711,$A6,'05_Sentiment_Data'!$D$2:$D$711,"Positive")</code></li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4>Interpretation of outputs</h4>
+              <p>International plan and 4+ service calls stand out sharply from every other segment;
+                state differences are noisier because each state has only ~34–106 customers. On the
+                sentiment side, polarity shares barely move across Facebook, Instagram and Twitter,
+                while engagement rises with positive sentiment — so channel is not the lever, tone is.</p>
+              <p><a href="deliverables/Google_Sheets_Import/README.md">Google Sheets import pack &rarr;</a></p>
+            </div>
+          </div>
+          <div class="chart-row">
+            <figure class="chart-tile"><img src="charts/churn_rate_by_plan.png" alt="Churn rate by international plan" data-caption="International plan: 42.41% churn vs 11.50% — 3.69x relative risk"><figcaption>Churn by international plan</figcaption></figure>
+            <figure class="chart-tile"><img src="charts/churn_service_calls.png" alt="Churn by service call band" data-caption="Service calls: 51.69% churn at 4+ calls vs 11.40% at 0-1 calls"><figcaption>Churn by service-call band</figcaption></figure>
+            <figure class="chart-tile"><img src="charts/churn_top_states.png" alt="Top states by churn rate" data-caption="State-level churn rates: NJ and CA highest at 26.47%, HI lowest at 5.66%"><figcaption>Top states by churn</figcaption></figure>
+            <figure class="chart-tile"><img src="charts/sentiment_by_platform.png" alt="Sentiment polarity by platform" data-caption="Polarity mix is nearly identical across Facebook, Instagram and Twitter"><figcaption>Sentiment by platform</figcaption></figure>
+            <figure class="chart-tile"><img src="charts/sentiment_top_countries.png" alt="Sentiment by top country" data-caption="Top countries by sentiment polarity"><figcaption>Sentiment by country</figcaption></figure>
+            <figure class="chart-tile"><img src="charts/sentiment_engagement.png" alt="Average engagement by sentiment polarity" data-caption="Average engagement: Positive 69.6, Neutral 63.0, Negative 53.7"><figcaption>Engagement by polarity</figcaption></figure>
+          </div>
+          <div class="findings">
+            <h4>Key findings &amp; insights</h4>
+            <ul>
+              <li><strong>14.49% overall churn</strong> (483 of 3,333; 95% CI 13.34%–15.73%) gives a precise retention baseline.</li>
+              <li><strong>International plan = 3.69&times; risk</strong> (42.41% vs 11.50%); <strong>4+ service calls = 51.69%</strong> churn vs 11.40% for 0–1 calls; voice mail is protective (8.68% vs 16.72%).</li>
+              <li><strong>High-value customers churn at 29.34%</strong> vs 9.53% below the $66.48 charge threshold — prioritize retention there.</li>
+              <li><strong>61.1% of posts are Positive</strong>, invariant across platforms (chi-square p = 0.881), but positive posts earn ~30% more engagement than negative ones.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- TASK 3 -->
+        <article class="project-panel" id="task-3">
+          <div class="project-top">
+            <div>
+              <span class="task-tag">Level 2 · Task 3 · Core</span>
+              <h3>Statistical &amp; Data Analysis</h3>
+              <p class="objective"><strong>Objective:</strong> Test hypotheses, quantify relationships and fit an
+                interpretable predictive model across all four datasets, translating each statistic into insight.</p>
+            </div>
+            <div class="project-links">
+              <a class="chip" href="projects/task-3-statistical-analysis/README.md">Full project README</a>
+              <a class="chip" href="report_assets/metrics.json">metrics.json</a>
+              <a class="chip" href="deliverables/Codveda_Advanced_Excel_Data_Analysis_Report.pdf">Written report</a>
+            </div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-box">
+              <h4>Datasets &amp; sources</h4>
+              <ul>
+                <li>Iris — <a href="data/raw/iris.csv">iris.csv</a> &rarr; <a href="data/cleaned/iris_cleaned.csv">147 rows</a> (Fisher/UCI, supplied by Codveda)</li>
+                <li>House — <a href="data/raw/house.csv">house.csv</a> &rarr; <a href="data/cleaned/house_cleaned.csv">506 rows</a> (UCI Boston Housing)</li>
+                <li>Churn — <a href="data/raw/churn-bigml-80.csv">80%</a> + <a href="data/raw/churn-bigml-20.csv">20%</a> &rarr; <a href="data/cleaned/churn_cleaned.csv">3,333 rows</a> (BigML)</li>
+                <li>Sentiment — <a href="data/raw/sentiment.csv">sentiment.csv</a> &rarr; <a href="data/cleaned/sentiment_cleaned.csv">710 rows</a> (supplied by Codveda)</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4>Analysis steps</h4>
+              <ol>
+                <li>Descriptive statistics and correlation matrices for all numeric fields.</li>
+                <li>Iris: one-way ANOVA on petal length + Bonferroni pairwise Welch t-tests.</li>
+                <li>House: 4-predictor OLS (<code>RM</code>, <code>LSTAT</code>, <code>PTRATIO</code>) with t-stats, VIF, residual and Durbin-Watson diagnostics.</li>
+                <li>Churn: chi-square tests, Welch t-tests, Wilson CI and correlations with churn.</li>
+                <li>Sentiment: chi-square polarity × platform; Kruskal-Wallis and Spearman engagement tests.</li>
+              </ol>
+            </div>
+            <div class="detail-box">
+              <h4>Relevant formulas</h4>
+              <ul class="formula-list">
+                <li><strong>ANOVA &amp; effect size</strong><code>F = MS_between/MS_within</code>, <code>η² = SS_between/SS_total</code> &rarr; F = 1,132.39, p &lt; 0.001, η² = 0.940</li>
+                <li><strong>Chi-square</strong><code>χ² = Σ(O−E)²/E</code> &rarr; intl plan 222.57, service calls 324.12, platform 1.18 (p = 0.881)</li>
+                <li><strong>Welch t / Wilson CI</strong><code>t = (x̄₁−x̄₂)/√(s₁²/n₁+s₂²/n₂)</code>; churn CI 13.34%–15.73%</li>
+                <li><strong>OLS model</strong><code>MEDV̂ = 18.567 + 4.515·RM − 0.572·LSTAT − 0.931·PTRATIO</code> (R² = 0.6786, F = 353.34)</li>
+                <li><strong>Diagnostics</strong><code>VIF = 1/(1−R²_j)</code>, <code>DW = Σ(e_t−e_{t−1})²/Σe_t² = 0.901</code></li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4>Interpretation of outputs</h4>
+              <p>Petal geometry separates iris species almost perfectly (η² = 0.940). In Boston, extra
+                rooms add value while lower-status population and pupil-teacher ratios reduce it; the
+                model explains 67.9% of variance but shows heteroscedasticity at high prices and
+                positive residual autocorrelation (DW = 0.901), plus 16 censored $50k values. Churn
+                and sentiment tests confirm that the dashboard signals are statistically robust.</p>
+            </div>
+          </div>
+          <div class="chart-row">
+            <figure class="chart-tile"><img src="charts/iris_boxplot.png" alt="Iris petal length boxplot by species" data-caption="Iris petal length by species — Setosa 1.46 cm, Versicolor 4.26 cm, Virginica 5.56 cm"><figcaption>Iris species separation</figcaption></figure>
+            <figure class="chart-tile"><img src="charts/iris_corr_heatmap.png" alt="Iris correlation heatmap" data-caption="Iris correlations: petal length and width r = 0.962"><figcaption>Iris correlations</figcaption></figure>
+            <figure class="chart-tile"><img src="charts/house_corr_heatmap.png" alt="House price correlation heatmap" data-caption="MEDV correlates -0.738 with LSTAT and +0.695 with RM"><figcaption>House correlations</figcaption></figure>
+            <figure class="chart-tile"><img src="charts/house_actual_vs_predicted.png" alt="Actual vs predicted house price" data-caption="Actual vs predicted MEDV — R2 = 0.679"><figcaption>Actual vs predicted</figcaption></figure>
+            <figure class="chart-tile"><img src="charts/house_residuals.png" alt="House model residuals" data-caption="Residuals fan out at high prices and at the $50k ceiling"><figcaption>Residual diagnostics</figcaption></figure>
+            <figure class="chart-tile"><img src="charts/churn_drivers.png" alt="Churn driver comparison" data-caption="Churn rate comparison across plan, service-call, voice-mail and value segments"><figcaption>Churn driver comparison</figcaption></figure>
+          </div>
+          <div class="findings">
+            <h4>Key findings &amp; insights</h4>
+            <ul>
+              <li><strong>Iris:</strong> species are separated overwhelmingly by petal dimensions (F = 1,132.39, η² = 0.940; all pairwise p &lt; 0.001).</li>
+              <li><strong>House:</strong> +$4,515/room, −$572 per LSTAT point, −$931 per PTRATIO point; R² = 0.679 with $5.23k residual error and documented censoring/autocorrelation.</li>
+              <li><strong>Churn:</strong> usage intensity and service friction are highly significant (day minutes t = 9.68; service calls t = 8.96) and high-value customers are 3.08&times; more likely to churn.</li>
+              <li><strong>Sentiment:</strong> platform does not change polarity mix, but engagement increases with positivity (H = 73.86, Spearman ρ = 0.319, p &lt; 0.001).</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- TASK 4 -->
+        <article class="project-panel" id="task-4">
+          <div class="project-top">
+            <div>
+              <span class="task-tag bonus">Level 3 · Task 3 · Bonus</span>
+              <h3>Scenario &amp; What-If Analysis</h3>
+              <p class="objective"><strong>Objective:</strong> Turn the house-price regression into a live
+                valuation calculator with Goal Seek, scenarios, sensitivity tables and probabilistic outcomes.</p>
+            </div>
+            <div class="project-links">
+              <a class="chip" href="projects/task-4-what-if-analysis/README.md">Full project README</a>
+              <a class="chip" href="deliverables/Submission_By_Level/Level_3_Bonus_WhatIf_Analysis.xlsx">Level 3 file</a>
+              <a class="chip" href="scripts/03_build_excel.py">Model script</a>
+            </div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-box">
+              <h4>Dataset &amp; source</h4>
+              <p><a href="data/cleaned/house_cleaned.csv">house_cleaned.csv</a> — 506 Boston housing records
+                from <a href="data/raw/house.csv">house.csv</a> (UCI Boston Housing <code>MEDV</code>,
+                supplied by Codveda). Input averages: <code>RM = 6.2846</code>,
+                <code>LSTAT = 12.6531</code>, <code>PTRATIO = 18.4555</code>.</p>
+              <p><a href="projects/DATASETS.md">Dataset provenance &rarr;</a></p>
+            </div>
+            <div class="detail-box">
+              <h4>Analysis steps</h4>
+              <ol>
+                <li>Link editable input cells to the OLS coefficients from Task 3.</li>
+                <li>Use Goal Seek to solve for the input needed to reach a target price.</li>
+                <li>Compare 6 named scenarios (base, optimistic, pessimistic, large home, high poverty, high pupil-teacher ratio).</li>
+                <li>Build 1-way and 2-way Excel Data Tables for <code>RM</code>, <code>LSTAT</code> and <code>RM × LSTAT</code>.</li>
+                <li>Run a 5,000-iteration Monte Carlo simulation and summarise percentiles and tail probabilities.</li>
+              </ol>
+            </div>
+            <div class="detail-box">
+              <h4>Relevant formulas</h4>
+              <ul class="formula-list">
+                <li><strong>Live prediction</strong><code>=18.56711151 + 4.51542094*B7 - 0.57180569*B8 - 0.93072256*B9</code> &rarr; base $22.53k</li>
+                <li><strong>Goal Seek / Data Tables</strong>Data &rarr; What-If Analysis &rarr; Goal Seek / Data Table / Scenario Manager</li>
+                <li><strong>Monte Carlo inputs</strong><code>=NORM.INV(RAND(),mean,sd)</code> re-evaluated 5,000&times;</li>
+                <li><strong>Tail probability</strong><code>=COUNTIF(sim_range,"&gt;25")/COUNT(sim_range)</code> &rarr; 37.3%</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4>Interpretation of outputs</h4>
+              <p>Scenarios span <strong>$9.67k (pessimistic) to $30.14k (optimistic)</strong> around a
+                $22.53k base, showing nearly a 3&times; swing from plausible assumptions. The
+                5,000-run distribution (mean $22.50k, P5 $7.76k, P95 $38.19k) shows $25k is an
+                upside valuation, not the expected value. Results inherit the model's censoring and
+                residual-autocorrelation caveats.</p>
+            </div>
+          </div>
+          <div class="chart-row">
+            <figure class="chart-tile"><img src="charts/house_sensitivity.png" alt="House price sensitivity curves" data-caption="Sensitivity: price rises steeply with RM and declines with LSTAT"><figcaption>1-way &amp; 2-way sensitivity</figcaption></figure>
+            <figure class="chart-tile"><img src="charts/house_monte_carlo.png" alt="Monte Carlo house price distribution" data-caption="Monte Carlo (5,000 runs): mean $22.50k, P(price > $25k) = 37.3%"><figcaption>Monte Carlo distribution</figcaption></figure>
+          </div>
+          <div class="findings">
+            <h4>Key findings &amp; insights</h4>
+            <ul>
+              <li><strong>RM is the strongest positive lever</strong> (+$4,515/room); <strong>LSTAT</strong> (−$572/point) and <strong>PTRATIO</strong> (−$931) are the main penalties.</li>
+              <li><strong>Base $22.53k · Optimistic $30.14k · Pessimistic $9.67k</strong> — extra rooms only partly offset an affluent vs high-poverty location.</li>
+              <li><strong>P(price &gt; $25k) = 37.3%</strong>, <strong>P(price &gt; $30k) = 19.8%</strong>, <strong>P(price &lt; $15k) = 20.3%</strong>.</li>
+              <li>Goal Seek and Data Tables convert a static regression into an auditable interactive planning tool.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block alt" id="datasets">
+      <div class="container">
+        <div class="section-head">
+          <h2>Datasets &amp; sources</h2>
+          <p>Every dataset was supplied as part of the Codveda assignment. Raw and cleaned copies are
+            committed so any number in this site can be traced back to source rows.</p>
+        </div>
+        <div class="dataset-grid">
+          <div class="dataset-card">
+            <h3>Iris flowers</h3>
+            <p class="source">Fisher's Iris data (UCI Machine Learning Repository), supplied by Codveda as <code>1) iris.csv</code>.</p>
+            <div class="stat-line"><span class="stat-pill">150 raw &rarr; 147 clean</span><span class="stat-pill">3 duplicates removed</span><span class="stat-pill">3 species</span></div>
+            <div class="file-links"><a href="data/raw/iris.csv">Raw CSV</a> · <a href="data/cleaned/iris_cleaned.csv">Cleaned CSV</a> · <a href="projects/task-3-statistical-analysis/README.md#charts--interpretation">Charts</a></div>
+          </div>
+          <div class="dataset-card">
+            <h3>Boston house prices</h3>
+            <p class="source">Boston Housing <code>MEDV</code> dataset (UCI Machine Learning Repository), supplied by Codveda as <code>4) house Prediction Data Set.csv</code> with the header row stripped.</p>
+            <div class="stat-line"><span class="stat-pill">506 rows</span><span class="stat-pill">14 headers restored</span><span class="stat-pill">16 censored at $50k</span></div>
+            <div class="file-links"><a href="data/raw/house.csv">Raw CSV</a> · <a href="data/cleaned/house_cleaned.csv">Cleaned CSV</a> · <a href="projects/task-4-what-if-analysis/README.md">What-if model</a></div>
+          </div>
+          <div class="dataset-card">
+            <h3>Social-media sentiment</h3>
+            <p class="source">Posts with free-text emotion labels supplied by Codveda as <code>3) Sentiment dataset.csv</code>.</p>
+            <div class="stat-line"><span class="stat-pill">732 raw &rarr; 710 clean</span><span class="stat-pill">22 duplicates removed</span><span class="stat-pill">191 labels &rarr; 3 polarities</span></div>
+            <div class="file-links"><a href="data/raw/sentiment.csv">Raw CSV</a> · <a href="data/cleaned/sentiment_cleaned.csv">Cleaned CSV</a> · <a href="data/cleaned/sentiment_label_map.csv">Label map</a></div>
+          </div>
+          <div class="dataset-card">
+            <h3>Telecom customer churn</h3>
+            <p class="source">BigML "Churn in Telecoms" 80% / 20% split supplied by Codveda as <code>Churn Prdiction Data (80% + 20%)</code>.</p>
+            <div class="stat-line"><span class="stat-pill">3,333 customers</span><span class="stat-pill">2 source files appended</span><span class="stat-pill">483 churned (14.49%)</span></div>
+            <div class="file-links"><a href="data/raw/churn-bigml-80.csv">80% CSV</a> · <a href="data/raw/churn-bigml-20.csv">20% CSV</a> · <a href="data/cleaned/churn_cleaned.csv">Cleaned CSV</a></div>
+          </div>
+        </div>
+        <p style="margin-top:22px"><a href="projects/DATASETS.md">Full dataset catalogue &amp; provenance &rarr;</a></p>
+      </div>
+    </section>
+
+    <section class="block" id="charts">
+      <div class="container">
+        <div class="section-head">
+          <h2>Chart gallery</h2>
+          <p>All 18 charts used in the workbook, report and dashboards. Filter by dataset and click any
+            chart to enlarge it.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter charts by dataset">
+          <button class="filter-btn active" type="button" data-filter="all">All (18)</button>
+          <button class="filter-btn" type="button" data-filter="churn">Churn (4)</button>
+          <button class="filter-btn" type="button" data-filter="sentiment">Sentiment (5)</button>
+          <button class="filter-btn" type="button" data-filter="house">House (6)</button>
+          <button class="filter-btn" type="button" data-filter="iris">Iris (3)</button>
+        </div>
+        <div class="chart-row" id="gallery">
+          <figure class="chart-tile" data-topic="churn"><img src="charts/churn_rate_by_plan.png" alt="Churn rate by international plan" data-caption="Churn by international plan — 42.41% vs 11.50%"><figcaption>Churn rate by plan</figcaption></figure>
+          <figure class="chart-tile" data-topic="churn"><img src="charts/churn_service_calls.png" alt="Churn by service-call band" data-caption="Churn by service-call band — 51.69% at 4+ calls"><figcaption>Churn by service calls</figcaption></figure>
+          <figure class="chart-tile" data-topic="churn"><img src="charts/churn_top_states.png" alt="Top states by churn" data-caption="Top states by churn rate"><figcaption>Churn by top states</figcaption></figure>
+          <figure class="chart-tile" data-topic="churn"><img src="charts/churn_drivers.png" alt="Churn drivers" data-caption="Churn drivers compared"><figcaption>Churn drivers</figcaption></figure>
+          <figure class="chart-tile" data-topic="sentiment"><img src="charts/sentiment_polarity_donut.png" alt="Sentiment polarity donut" data-caption="Sentiment polarity — 61.1% Positive"><figcaption>Sentiment polarity</figcaption></figure>
+          <figure class="chart-tile" data-topic="sentiment"><img src="charts/sentiment_by_platform.png" alt="Sentiment by platform" data-caption="Sentiment by platform"><figcaption>Sentiment by platform</figcaption></figure>
+          <figure class="chart-tile" data-topic="sentiment"><img src="charts/sentiment_top_countries.png" alt="Sentiment by top countries" data-caption="Sentiment by top countries"><figcaption>Sentiment by country</figcaption></figure>
+          <figure class="chart-tile" data-topic="sentiment"><img src="charts/sentiment_engagement.png" alt="Sentiment vs engagement" data-caption="Average engagement by polarity"><figcaption>Sentiment vs engagement</figcaption></figure>
+          <figure class="chart-tile" data-topic="sentiment"><img src="charts/linkedin_dashboard.png" alt="Executive dashboard" data-caption="Executive dashboard — all four datasets"><figcaption>Executive dashboard</figcaption></figure>
+          <figure class="chart-tile" data-topic="house"><img src="charts/house_price_hist.png" alt="House price histogram" data-caption="House price distribution and $50k censoring"><figcaption>House price histogram</figcaption></figure>
+          <figure class="chart-tile" data-topic="house"><img src="charts/house_corr_heatmap.png" alt="House correlation heatmap" data-caption="House predictor correlation heatmap"><figcaption>House correlations</figcaption></figure>
+          <figure class="chart-tile" data-topic="house"><img src="charts/house_actual_vs_predicted.png" alt="Actual vs predicted house prices" data-caption="Actual vs predicted MEDV — R2 = 0.679"><figcaption>Actual vs predicted</figcaption></figure>
+          <figure class="chart-tile" data-topic="house"><img src="charts/house_residuals.png" alt="House residuals" data-caption="House model residuals"><figcaption>Residuals</figcaption></figure>
+          <figure class="chart-tile" data-topic="house"><img src="charts/house_sensitivity.png" alt="House sensitivity" data-caption="House price sensitivity to RM and LSTAT"><figcaption>Sensitivity</figcaption></figure>
+          <figure class="chart-tile" data-topic="house"><img src="charts/house_monte_carlo.png" alt="House Monte Carlo" data-caption="Monte Carlo distribution — 5,000 simulations"><figcaption>Monte Carlo</figcaption></figure>
+          <figure class="chart-tile" data-topic="iris"><img src="charts/iris_boxplot.png" alt="Iris boxplot" data-caption="Iris petal length by species"><figcaption>Iris boxplot</figcaption></figure>
+          <figure class="chart-tile" data-topic="iris"><img src="charts/iris_corr_heatmap.png" alt="Iris correlation heatmap" data-caption="Iris correlation heatmap"><figcaption>Iris correlations</figcaption></figure>
+          <figure class="chart-tile" data-topic="iris"><img src="charts/iris_scatter.png" alt="Iris scatter plot" data-caption="Iris petal length vs width scatter"><figcaption>Iris scatter</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block alt" id="deliverables">
+      <div class="container">
+        <div class="section-head">
+          <h2>Downloads &amp; deliverables</h2>
+          <p>Every file is committed to this repository and directly accessible from here.</p>
+        </div>
+        <div class="deliverable-grid">
+          <a class="deliverable" href="deliverables/Codveda_Advanced_Excel_Data_Analysis.xlsx"><span class="type">Excel · Main artefact</span><strong>21-sheet analysis workbook</strong><span>Cleaning, dashboards, 9 native PivotTables, statistics, what-if model</span></a>
+          <a class="deliverable" href="deliverables/Codveda_Advanced_Excel_Data_Analysis_Report.pdf"><span class="type">PDF · Report</span><strong>Written analysis report</strong><span>Methodology, results, charts, interpretations and recommendations</span></a>
+          <a class="deliverable" href="deliverables/Codveda_Advanced_Excel_Data_Analysis_Report.docx"><span class="type">DOCX · Editable</span><strong>Editable Word report</strong><span>Same content in an editable format</span></a>
+          <a class="deliverable" href="deliverables/Submission_By_Level/Level_2_Advanced_Excel_Data_Analysis.xlsx"><span class="type">Excel · Level 2</span><strong>Level 2 submission file</strong><span>Tasks 1–3: cleaning, pivots/dashboards, statistics</span></a>
+          <a class="deliverable" href="deliverables/Submission_By_Level/Level_3_Bonus_WhatIf_Analysis.xlsx"><span class="type">Excel · Level 3</span><strong>Level 3 bonus what-if file</strong><span>Scenario and Monte Carlo model</span></a>
+          <a class="deliverable" href="deliverables/Google_Sheets_Import/Google_Sheets_Import.xlsx"><span class="type">Excel · Google Sheets</span><strong>Google Sheets import pack</strong><span>11 tabs of clean data and summary tables</span></a>
+          <a class="deliverable" href="deliverables/Google_Sheets_Import/README.md"><span class="type">Guide</span><strong>Google Sheets setup guide</strong><span>Import steps and pivot-rebuild instructions</span></a>
+          <a class="deliverable" href="report_assets/metrics.json"><span class="type">JSON · Results</span><strong>Authoritative metrics</strong><span>Single source of truth for every number in the project</span></a>
+          <a class="deliverable" href="How_To_Recreate_This_Project.md"><span class="type">Guide</span><strong>Recreate from scratch</strong><span>Full 7-step pipeline and troubleshooting</span></a>
+          <a class="deliverable" href="Submission_Checklist.md"><span class="type">Checklist</span><strong>Submission checklist</strong><span>Assignment coverage, verification evidence and quality gate</span></a>
+          <a class="deliverable" href="projects/README.md"><span class="type">Index</span><strong>Per-task project folders</strong><span>Objectives, sources, formulas, steps, charts and findings</span></a>
+          <a class="deliverable" href="README.md"><span class="type">Markdown</span><strong>Repository README</strong><span>Quick start, workbook tour and rebuild commands</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Imaan Abrahams</strong> · Codveda Technology Data Analysis Internship · December 2026</div>
+      <div>
+        <a href="index.html">Website</a>
+        <a href="projects/DATASETS.md">Sources</a>
+        <a href="projects/README.md">Projects</a>
+        <a href="scripts/08_verify_site_and_docs.py">Verification script</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Chart viewer">
+    <button class="close" type="button" aria-label="Close">&times;</button>
+    <button class="prev" type="button" aria-label="Previous chart">&#8249;</button>
+    <img src="" alt="">
+    <button class="next" type="button" aria-label="Next chart">&#8250;</button>
+    <div class="caption"></div>
+  </div>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>
